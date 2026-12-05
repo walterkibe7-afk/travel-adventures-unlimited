@@ -1376,6 +1376,24 @@
           fitTitle();
         }
 
+        function moveHeroVideoToBackground() {
+          heroPillVideo.className = 'background is-visible';
+          heroPillVideo.style.left = '0';
+          heroPillVideo.style.top = '0';
+          heroPillVideo.style.width = '100%';
+          heroPillVideo.style.height = '100%';
+          heroPillVideo.style.transform = 'none';
+          document.querySelector('.backgrounds').appendChild(heroPillVideo);
+        }
+
+        function moveHeroVideoToPill() {
+          heroPill.appendChild(heroPillVideo);
+          heroPillVideo.className = 'hero-pill-video';
+          heroPillVideo.style.left = '';
+          buildOpeningTimeline();
+          setCompletedStateImmediate();
+        }
+
         function revealPlanetContent() {
           experience.classList.remove('content-revealing');
           void experience.offsetWidth;
@@ -1393,21 +1411,15 @@
             await expandPillToFullscreen();
           }
 
-          heroPillVideo.className = 'background is-visible';
-          document.querySelector('.backgrounds').appendChild(heroPillVideo);
+          moveHeroVideoToBackground();
           current = targetState;
           portalActivated = true;
           experience.classList.remove('content-revealing');
           render();
+          clearExpansion();
 
           await new Promise((resolve) => requestAnimationFrame(resolve));
           openingSection.classList.add('is-hidden');
-
-          cleanupExpansionTimer = setTimeout(() => {
-            cleanupExpansionTimer = null;
-            if (!portalActivated) return;
-            clearExpansion();
-          }, 700);
 
           window.scrollTo(0, 0);
           document.body.classList.add('portal-ready');
@@ -1435,8 +1447,7 @@
           window.dispatchEvent(new CustomEvent('tau:portal-reset'));
           window.scrollTo({ top: 0, behavior: 'auto' });
           backgrounds.forEach((bg) => bg.pause());
-          heroPill.appendChild(heroPillVideo);
-          heroPillVideo.className = 'hero-pill-video';
+          moveHeroVideoToPill();
           openingSection.classList.remove('is-hidden');
           if (!reduceMotionQuery.matches && !isRecMode && !heroPillVideo.ended) {
             heroPillVideo.play().catch(() => {});
@@ -1452,8 +1463,7 @@
               autoEnterTimer = null;
             }
             openingSection.classList.add('is-hidden');
-            heroPillVideo.className = 'background is-visible';
-            document.querySelector('.backgrounds').appendChild(heroPillVideo);
+            moveHeroVideoToBackground();
             portalActivated = true;
             current = 'nairobi';
             render();
