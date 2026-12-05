@@ -672,20 +672,7 @@
 
     <!-- PRESERVED KENYA DESTINATION PORTAL EXPERIENCE -->
     <main class="experience" data-planet="nairobi">
-      <div class="backgrounds" aria-hidden="true">
-        <video id="start-background" class="background is-visible" muted playsinline preload="auto" poster="/assets/videos/hero-poster.jpg">
-          <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
-          <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
-        </video>
-        <video id="naivasha-background" class="background" muted playsinline preload="none" poster="/assets/videos/hero-poster.jpg">
-          <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
-          <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
-        </video>
-        <video id="mara-background" class="background" muted playsinline preload="none" poster="/assets/videos/hero-poster.jpg">
-          <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
-          <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
-        </video>
-      </div>
+      <div class="backgrounds" aria-hidden="true"></div>
       <div class="shade" aria-hidden="true"></div>
 
       <header class="header chrome">
@@ -1239,11 +1226,6 @@
           isReplaying = true;
           await reverseTimeline();
           heroPillVideo.currentTime = 0;
-          const startBackground = document.getElementById('start-background');
-          if (startBackground) {
-            startBackground.currentTime = heroPillVideo.currentTime;
-            startBackground.play().catch(() => {});
-          }
           heroPillVideo.play().catch(() => {});
           await playForwardTimeline();
           isReplaying = false;
@@ -1324,10 +1306,6 @@
             return;
           }
 
-          const startBackground = document.getElementById('start-background');
-          if (startBackground) {
-            startBackground.play().catch(() => {});
-          }
           heroPillVideo.play().catch(() => {});
           await playForwardTimeline();
           scheduleHeroTransition();
@@ -1339,30 +1317,21 @@
         const states = {
           nairobi: {
             lines: ['ADVENTURES', 'UNLIMITED'],
-            background: 'start-background'
+            background: 'hero-pill-video'
           },
           naivasha: {
             lines: ['ADVENTURES', 'UNLIMITED'],
-            background: 'naivasha-background'
+            background: 'hero-pill-video'
           },
           mara: {
             lines: ['ADVENTURES', 'UNLIMITED'],
-            background: 'mara-background'
+            background: 'hero-pill-video'
           }
         };
 
         const experience = document.querySelector('.experience');
-        const backgrounds = Array.from(document.querySelectorAll('.background'));
+        const backgrounds = [heroPillVideo];
         const planetTitle = document.getElementById('planet-title');
-
-        backgrounds.forEach((v) => {
-          v.muted = true;
-          v.playsInline = true;
-          v.loop = false;
-          v.addEventListener('error', () => {
-            console.warn('Asset failed to load:', v.id, v.currentSrc || v.getAttribute('src'));
-          });
-        });
 
         let current = 'nairobi';
         let portalActivated = false;
@@ -1424,22 +1393,12 @@
             await expandPillToFullscreen();
           }
 
+          heroPillVideo.className = 'background is-visible';
+          document.querySelector('.backgrounds').appendChild(heroPillVideo);
           current = targetState;
           portalActivated = true;
           experience.classList.remove('content-revealing');
           render();
-
-          const state = states[current];
-          const activeBg = document.getElementById(state.background);
-          if (activeBg && !reduceMotionQuery.matches) {
-            activeBg.loop = false;
-            if (heroPillVideo.readyState >= 1) {
-              activeBg.currentTime = heroPillVideo.currentTime;
-            }
-            if (!heroPillVideo.ended) {
-              activeBg.play().catch(() => {});
-            }
-          }
 
           await new Promise((resolve) => requestAnimationFrame(resolve));
           openingSection.classList.add('is-hidden');
@@ -1447,7 +1406,6 @@
           cleanupExpansionTimer = setTimeout(() => {
             cleanupExpansionTimer = null;
             if (!portalActivated) return;
-            heroPillVideo.pause();
             clearExpansion();
           }, 700);
 
@@ -1477,6 +1435,8 @@
           window.dispatchEvent(new CustomEvent('tau:portal-reset'));
           window.scrollTo({ top: 0, behavior: 'auto' });
           backgrounds.forEach((bg) => bg.pause());
+          heroPill.appendChild(heroPillVideo);
+          heroPillVideo.className = 'hero-pill-video';
           openingSection.classList.remove('is-hidden');
           if (!reduceMotionQuery.matches && !isRecMode && !heroPillVideo.ended) {
             heroPillVideo.play().catch(() => {});
@@ -1492,13 +1452,11 @@
               autoEnterTimer = null;
             }
             openingSection.classList.add('is-hidden');
+            heroPillVideo.className = 'background is-visible';
+            document.querySelector('.backgrounds').appendChild(heroPillVideo);
             portalActivated = true;
             current = 'nairobi';
             render();
-            const startBg = document.getElementById('start-background');
-            if (startBg && !reduceMotionQuery.matches && !startBg.ended) {
-              startBg.play().catch(() => {});
-            }
             document.body.classList.add('portal-ready');
             document.documentElement.classList.add('scroll-unlocked');
             experience.classList.add('content-revealing');
