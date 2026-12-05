@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Adventures Unlimited | Day Trips &amp; Safaris in Kenya</title>
+    <meta name="description" content="Day trips and safaris in Kenya with Travel Adventures Unlimited." />
+    <meta property="og:title" content="Travel Adventures Unlimited | Day Trips &amp; Safaris in Kenya" />
+    <meta property="og:description" content="Day trips and safaris in Kenya with Travel Adventures Unlimited." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Manrope:wght@300;400;500;600&display=swap"
+    />
+    <style>
+      @font-face {
+        font-family: 'SF Pro';
+        font-weight: 400;
+        font-style: normal;
+        src: local('SF Pro Display Regular'), local('SF Pro Display'), local('SF Pro Text Regular'), local('SF Pro');
+      }
+      @font-face {
+        font-family: 'SF Pro';
+        font-weight: 700;
+        font-style: normal;
+        src: local('SF Pro Display Bold'), local('SF Pro Text Bold'), local('SF Pro Bold');
+      }
+      @font-face {
+        font-family: 'SF Pro Thin';
+        font-weight: 100;
+        font-style: normal;
+        src: local('SF Pro Display Thin'), local('SF Pro Display Ultralight'), local('SF Pro Thin');
+      }
+      @font-face {
+        font-family: 'Aalto';
+        font-weight: 400;
+        font-style: normal;
+        src: local('Aalto'), local('Aalto Display'), local('Arial Narrow');
+      }
+
+      :root {
+        font-family: 'SF Pro', Arial, sans-serif;
+        color: #1a1a14;
+        background: #ffffff;
+        font-synthesis: none;
+        --sand: #c9a97e;
+        --olive: #4a4a1a;
+        --charcoal: #1a1a14;
+        --paper: #f3ede4;
+        --fs: clamp(34px, 6.2vw, 94px);
+      }
+
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #ffffff;
+      }
+      html.scroll-unlocked,
+      body.portal-ready,
+      body.is-subpage {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+      body.is-subpage {
+        background: #ECE3D1;
+      }
+      body.is-subpage .opening-experience,
+      body.is-subpage .experience {
+        display: none !important;
+      }
+
+      /* =========================================================
+         OPENING EXPERIENCE (ADVENTURES UNLIMITED)
+         ========================================================= */
+      .opening-experience {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #ffffff;
+        color: var(--charcoal);
+        transition: opacity .65s cubic-bezier(.22, 1, .36, 1), visibility .65s ease;
+      }
+      .opening-experience.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      /* Paper background with warm neutral tones & flowing white lines */
+      .paper-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        opacity: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(120% 90% at 15% 10%, #faf6f0 0%, transparent 60%),
+          radial-gradient(100% 80% at 88% 85%, #e6dccf 0%, transparent 65%),
+          linear-gradient(160deg, #f6f1ea 0%, #efe7dc 52%, #e8dfd2 100%);
+      }
+      .paper-bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: .22;
+        background-image: radial-gradient(rgba(26, 26, 20, .09) 0.6px, transparent 0.6px);
+        background-size: 6px 6px;
+      }
+      .paper-lines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Opening Logo Header */
+      .opening-nav {
+        position: absolute;
+        z-index: 6;
+        left: clamp(20px, 3vw, 40px);
+        right: clamp(20px, 3vw, 40px);
+        top: clamp(18px, 3vh, 28px);
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        transform: translateY(-140%);
+      }
+      .opening-brand {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .opening-logo {
+        height: 48px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+        filter: contrast(1.28);
+        mix-blend-mode: multiply;
+      }
+
+      /* Central Hero Lockup */
+      .hero-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 24px;
+        pointer-events: none;
+      }
+      .opening-experience.is-expanding .hero-stage {
+        z-index: 25;
+      }
+      .hero-lockup {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--fs);
+        gap: 0.026em;
+        pointer-events: auto;
+      }
+      .hero-word {
+        font-family: 'Aalto', 'Arial Narrow', 'SF Pro', Arial, sans-serif;
+        font-stretch: condensed;
+        font-size: var(--fs);
+        font-weight: 400;
+        line-height: .88;
+        letter-spacing: .015em;
+        text-transform: uppercase;
+        color: var(--charcoal);
+        margin: 0;
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      .hero-pill {
+        position: relative;
+        flex: 0 0 auto;
+        width: calc(var(--fs) * 0.012);
+        height: calc(var(--fs) * 1.81);
+        border-radius: 9999px;
+        overflow: hidden;
+        background: #d8d3cf;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        clip-path: inset(50% 0);
+        will-change: width, height, clip-path;
+      }
+      .hero-pill-video {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        opacity: 1;
+        display: block;
+        pointer-events: none;
+      }
+      .hero-hairline {
+        position: absolute;
+        inset: 0;
+        background: #b9b9b9;
+        opacity: 1;
+        pointer-events: none;
+      }
+
+      /* Opening Footer */
+      .opening-footer {
+        position: absolute;
+        z-index: 6;
+        left: clamp(20px, 3vw, 40px);
+        right: clamp(20px, 3vw, 40px);
+        bottom: clamp(16px, 2.8vh, 26px);
+        transform: translateY(160%);
+      }
+      .footer-rule {
+        width: 100%;
+        height: 1px;
+        background: rgba(26, 26, 20, .24);
+        transform: scaleX(0);
+        transform-origin: center center;
+        margin-bottom: 14px;
+      }
+      .footer-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .footer-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .speaker-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 1px solid rgba(26, 26, 20, .24);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .55);
+        color: var(--charcoal);
+        cursor: pointer;
+      }
+      .speaker-waves {
+        transition: opacity .2s ease;
+      }
+      .speaker-wave-1,
+      .speaker-wave-2 {
+        transition: opacity .2s ease, transform .25s ease;
+        transform-origin: center;
+      }
+      .speaker-btn.is-muted .speaker-wave-1,
+      .speaker-btn.is-muted .speaker-wave-2 {
+        opacity: 0;
+      }
+      .speaker-btn:not(.is-muted) .speaker-wave-1 {
+        animation: wave-pulse 1.4s ease-in-out infinite;
+      }
+      .speaker-btn:not(.is-muted) .speaker-wave-2 {
+        animation: wave-pulse 1.4s ease-in-out .25s infinite;
+      }
+      .speaker-slash {
+        opacity: 0;
+        transition: opacity .2s ease;
+      }
+      .speaker-btn.is-muted .speaker-slash {
+        opacity: 1;
+      }
+      @keyframes wave-pulse {
+        0%, 100% { opacity: .45; }
+        50% { opacity: 1; }
+      }
+      .footer-caption {
+        font-family: 'Manrope', sans-serif;
+        font-size: 12px;
+        letter-spacing: .04em;
+        color: rgba(26, 26, 20, .72);
+        white-space: nowrap;
+      }
+      .opening-icon {
+        opacity: 0;
+      }
+
+      /* Mobile Breakpoint (<= 720px) */
+      @media (max-width: 720px) {
+        :root {
+          --fs: min(34vw, 16.5vh);
+        }
+        .hero-stage {
+          display: block;
+          padding: 0;
+        }
+        .hero-lockup {
+          position: absolute;
+          left: 20px;
+          right: 20px;
+          top: 47%;
+          transform: translateY(-50%);
+          flex-direction: column;
+          align-items: center;
+          gap: 0.03em;
+        }
+        .hero-pill {
+          width: calc(100vw - 40px);
+          height: 1.5px;
+          clip-path: inset(0 50%);
+        }
+        .hero-pill-video {
+          left: 50%;
+          top: 0;
+          transform: translateX(-50%);
+          width: 100%;
+          object-position: center top;
+        }
+        .footer-caption { font-size: 11px; }
+      }
+
+      /* =========================================================
+         DESTINATION PORTAL EXPERIENCE (Nairobi -> Naivasha -> Mara)
+         ========================================================= */
+      .experience {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        min-height: 540px;
+        overflow: hidden;
+        background: #0a0908;
+        color: #fff;
+      }
+      .backgrounds,
+      .background,
+      .shade {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .backgrounds { z-index: 1; }
+      .background { object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+      .background.is-visible { opacity: 1; }
+      .shade {
+        z-index: 1;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, .52) 0%,
+          transparent 24%,
+          transparent 52%,
+          rgba(0, 0, 0, .88) 100%
+        );
+        pointer-events: none;
+      }
+      .chrome {
+        position: absolute;
+        z-index: 4;
+        transition: opacity .45s ease, filter .45s ease;
+      }
+
+      .header {
+        left: clamp(20px, 3vw, 44px);
+        right: clamp(20px, 3vw, 44px);
+        top: clamp(18px, 3vh, 28px);
+        z-index: 6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+      }
+      .portal-logo {
+        height: 52px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+        filter: invert(1) contrast(1.38);
+        mix-blend-mode: screen;
+      }
+      .portal-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(20px, 2.4vw, 36px);
+        font-family: 'Manrope', sans-serif;
+      }
+      .portal-nav-link {
+        color: rgba(255, 255, 255, .86);
+        text-decoration: none;
+        font-family: 'Manrope', sans-serif;
+        font-size: 11.5px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: .18em;
+        white-space: nowrap;
+        padding: 6px 0;
+        border-bottom: 1px solid transparent;
+        transition: color .25s ease, border-color .25s ease;
+      }
+      .portal-nav-link:hover,
+      .portal-nav-link:focus-visible {
+        color: #ffffff;
+        border-bottom-color: rgba(236, 227, 209, .75);
+        outline: none;
+      }
+      .portal-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+      .portal-enquire-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        padding: 0 20px;
+        border: 1px solid rgba(236, 227, 209, .62);
+        background: rgba(15, 13, 11, .34);
+        backdrop-filter: blur(6px);
+        color: #ECE3D1;
+        text-decoration: none;
+        font-family: 'Manrope', sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: .18em;
+        white-space: nowrap;
+        transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+      }
+      .portal-enquire-btn:hover,
+      .portal-enquire-btn:focus-visible {
+        background: #ECE3D1;
+        border-color: #ECE3D1;
+        color: #1F1918;
+        outline: none;
+      }
+      .portal-menu-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 16px;
+        border: 1px solid rgba(236, 227, 209, .55);
+        background: rgba(15, 13, 11, .42);
+        color: #ECE3D1;
+        font-family: 'Manrope', sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: .18em;
+        cursor: pointer;
+      }
+      .portal-mobile-drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: #43282A;
+        color: #ECE3D1;
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 28px 24px 36px;
+      }
+      .portal-mobile-drawer.is-open {
+        display: flex;
+      }
+      .portal-drawer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .portal-drawer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .portal-drawer-link {
+        color: #ECE3D1;
+        text-decoration: none;
+        font-family: 'Bodoni Moda', Georgia, serif;
+        font-size: clamp(28px, 7vw, 40px);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: .02em;
+      }
+      .portal-drawer-enquire {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        background: #ECE3D1;
+        color: #43282A;
+        text-decoration: none;
+        font-family: 'Manrope', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .2em;
+      }
+      @media (max-width: 760px) {
+        .portal-nav,
+        .portal-enquire-btn {
+          display: none;
+        }
+        .portal-menu-btn {
+          display: inline-flex;
+        }
+      }
+
+      .planet-content {
+        left: clamp(28px, 4vw, 58px);
+        right: clamp(28px, 3vw, 44px);
+        bottom: clamp(24px, 3vh, 30px);
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-end;
+      }
+      .title-block {
+        min-width: 0;
+        width: 100%;
+      }
+      .planet-content h1 {
+        font-family: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+        font-size: clamp(54px, 8.6vw, 144px);
+        font-weight: 500;
+        line-height: .94;
+        margin: 0;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        transform: translate3d(0, calc(100% + 56px), 0);
+        opacity: 0;
+      }
+      .hero-title-line {
+        display: block;
+        white-space: nowrap;
+      }
+
+      /* Hero Entrance / Switch Animations */
+      body:not(.portal-ready) .experience .header {
+        opacity: 0;
+        pointer-events: none;
+      }
+      body:not(.portal-ready) .experience .planet-content h1,
+      .experience:not(.content-revealing) .planet-content h1 {
+        opacity: 0;
+      }
+      .portal-ready .experience .header {
+        animation: reveal-down .75s cubic-bezier(.22, 1, .36, 1) .08s both;
+      }
+      .content-revealing h1 {
+        animation: title-rise .95s cubic-bezier(.16, 1, .3, 1) both;
+      }
+
+      @keyframes reveal-down {
+        from { opacity: 0; filter: blur(8px); transform: translateY(-18px); }
+        to { opacity: 1; filter: blur(0); transform: translateY(0); }
+      }
+      @keyframes title-rise {
+        0% { opacity: 0; transform: translate3d(0, calc(100% + 56px), 0); }
+        12% { opacity: 1; }
+        100% { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+
+      @media (max-width: 900px) {
+        .planet-content h1 { font-size: clamp(46px, 9.8vw, 104px); }
+      }
+      @media (max-width: 640px) {
+        .experience { min-height: 600px; }
+        .planet-content { left: 18px; right: 18px; bottom: 22px; display: block; }
+        .planet-content h1 {
+          font-size: clamp(36px, 11.2vw, 72px);
+          margin-bottom: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition-duration: .01ms !important; }
+        .speaker-btn:not(.is-muted) .speaker-wave-1,
+        .speaker-btn:not(.is-muted) .speaker-wave-2 {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NEW CINEMATIC OPENING EXPERIENCE -->
+    <section class="opening-experience" id="opening-experience" aria-label="Adventures Unlimited Opening">
+      <div class="paper-bg" id="paper-bg" aria-hidden="true">
+        <svg class="paper-lines" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+          <path d="M-80 180 C 260 90, 520 310, 880 190 C 1140 100, 1320 220, 1520 140" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.72" />
+          <path d="M-60 420 C 310 510, 540 270, 920 390 C 1180 470, 1340 310, 1540 370" stroke="#ffffff" stroke-width="1.35" stroke-opacity="0.65" />
+          <path d="M-90 710 C 240 610, 580 790, 960 660 C 1220 570, 1360 720, 1530 640" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7" />
+          <path d="M210 -40 C 350 260, 160 540, 390 940" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.5" />
+          <path d="M1110 -30 C 980 290, 1210 580, 1020 940" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.5" />
+        </svg>
+      </div>
+
+      <header class="opening-nav" id="opening-nav">
+        <a class="opening-brand" href="#home" id="opening-brand-link" aria-label="Travel Adventures Unlimited">
+          <img class="opening-logo opening-icon" id="opening-logo" src="/assets/aistudio/Kudu_head_line_art_4f2a7a0b_de55c6c0.jpg" alt="Travel Adventures Unlimited Logo" />
+        </a>
+      </header>
+
+      <div class="hero-stage">
+        <div class="hero-lockup" id="hero-lockup">
+          <span class="hero-word" id="word-left">ADVENTURES</span>
+          <button class="hero-pill" id="hero-pill" type="button" aria-label="Explore Kenya destinations">
+            <video class="hero-pill-video" id="hero-pill-video" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
+            <span class="hero-hairline" id="hero-hairline" aria-hidden="true"></span>
+          </button>
+          <span class="hero-word" id="word-right">UNLIMITED</span>
+        </div>
+      </div>
+
+      <footer class="opening-footer" id="opening-footer">
+        <div class="footer-rule" id="footer-rule" aria-hidden="true"></div>
+        <div class="footer-bar">
+          <span class="footer-caption">Day Trips &amp; Safaris in Kenya</span>
+          <div class="footer-right">
+            <button class="speaker-btn is-muted opening-icon" id="speaker-btn" type="button" aria-label="Toggle visual sound wave indicator" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path class="speaker-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path class="speaker-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                <line class="speaker-slash" x1="22" y1="9" x2="16" y2="15" />
+                <line class="speaker-slash" x1="16" y1="9" x2="22" y2="15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- PRESERVED KENYA DESTINATION PORTAL EXPERIENCE -->
+    <main class="experience" data-planet="nairobi">
+      <div class="backgrounds" aria-hidden="true">
+        <video id="start-background" class="background is-visible" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
+        <video id="naivasha-background" class="background" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
+        <video id="mara-background" class="background" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
+      </div>
+      <div class="shade" aria-hidden="true"></div>
+
+      <header class="header chrome">
+        <a href="#home" id="portal-logo-link" aria-label="Return to opening experience">
+          <img class="portal-logo" id="portal-logo" src="/assets/aistudio/Kudu_head_line_art_4f2a7a0b_de55c6c0.jpg" alt="Travel Adventures Unlimited Logo" />
+        </a>
+
+        <nav class="portal-nav" aria-label="Primary Navigation">
+          <a class="portal-nav-link" href="#/destinations" data-scroll-destinations="true">Destinations</a>
+          <a class="portal-nav-link" href="#/packages">Packages</a>
+          <a class="portal-nav-link" href="#/about">About</a>
+          <a class="portal-nav-link" href="#/contact">Contact</a>
+        </nav>
+
+        <div class="portal-header-actions">
+          <a class="portal-enquire-btn" href="#/enquire">Enquire</a>
+          <button
+            type="button"
+            class="portal-menu-btn"
+            id="portal-menu-btn"
+            aria-expanded="false"
+            aria-controls="portal-mobile-drawer"
+          >
+            Menu
+          </button>
+        </div>
+      </header>
+
+      <div class="portal-mobile-drawer" id="portal-mobile-drawer" aria-hidden="true">
+        <div class="portal-drawer-top">
+          <span style="font-family: 'Manrope', sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #C9A97E;">
+            Travel Adventures Unlimited
+          </span>
+          <button type="button" class="portal-menu-btn" id="portal-drawer-close" style="display: inline-flex; border-color: rgba(236,227,209,.45);">
+            Close
+          </button>
+        </div>
+        <nav class="portal-drawer-links" aria-label="Mobile Navigation">
+          <a class="portal-drawer-link" href="#/destinations" data-scroll-destinations="true">Destinations</a>
+          <a class="portal-drawer-link" href="#/packages">Packages</a>
+          <a class="portal-drawer-link" href="#/about">About</a>
+          <a class="portal-drawer-link" href="#/contact">Contact</a>
+        </nav>
+        <a class="portal-drawer-enquire" href="#/enquire">Request Quotation</a>
+      </div>
+
+      <section class="planet-content chrome" aria-live="polite">
+        <div class="title-block">
+          <h1 id="planet-title">
+            <span class="hero-title-line">ADVENTURES</span>
+            <span class="hero-title-line">UNLIMITED</span>
+          </h1>
+        </div>
+      </section>
+    </main>
+    <div id="root"></div>
+
+    <script>
+      (() => {
+        if ('scrollRestoration' in window.history) {
+          window.history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
+        const params = new URLSearchParams(window.location.search);
+        const isRecMode = params.get('rec') === '1';
+        const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const isDirectSubpage = (() => {
+          const h = window.location.hash;
+          if (h && h.startsWith('#')) {
+            const clean = h.slice(1).split('?')[0];
+            if (
+              clean &&
+              clean !== '/' &&
+              clean !== 'home' &&
+              clean !== '/home' &&
+              clean !== '/destinations'
+            ) {
+              return true;
+            }
+          }
+          const p = window.location.pathname;
+          return Boolean(
+            p &&
+              p !== '/' &&
+              p !== '/index.html' &&
+              p !== '/destinations'
+          );
+        })();
+        if (window.location.hash === '#/destinations' || window.location.pathname === '/destinations') {
+          try {
+            window.history.replaceState(null, '', '/');
+          } catch (_) {}
+        }
+        if (isDirectSubpage) {
+          document.body.classList.add('is-subpage');
+          document.documentElement.classList.add('scroll-unlocked');
+        }
+
+        /* =========================================================
+           1. NEW CINEMATIC OPENING TIMELINE (2.1s WAAPI)
+           ========================================================= */
+        const openingSection = document.getElementById('opening-experience');
+        const paperBg = document.getElementById('paper-bg');
+        const openingNav = document.getElementById('opening-nav');
+        const openingFooter = document.getElementById('opening-footer');
+        const footerRule = document.getElementById('footer-rule');
+        const heroLockup = document.getElementById('hero-lockup');
+        const heroPill = document.getElementById('hero-pill');
+        const heroPillVideo = document.getElementById('hero-pill-video');
+        const heroHairline = document.getElementById('hero-hairline');
+        const wordLeft = document.getElementById('word-left');
+        const wordRight = document.getElementById('word-right');
+        const speakerBtn = document.getElementById('speaker-btn');
+        const openingLogoImg = document.getElementById('opening-logo');
+        const portalLogoImg = document.getElementById('portal-logo');
+        const openingIcons = Array.from(document.querySelectorAll('.opening-icon'));
+
+        // Convert line-art white background to true alpha transparency so logos blend seamlessly onto any background
+        const logoReadyPromise = new Promise((resolve) => {
+          const srcImg = new Image();
+          srcImg.onload = () => {
+            try {
+              const w = srcImg.naturalWidth;
+              const h = srcImg.naturalHeight;
+              const off = document.createElement('canvas');
+              off.width = w;
+              off.height = h;
+              const ctx = off.getContext('2d');
+              if (!ctx) { resolve(); return; }
+              ctx.drawImage(srcImg, 0, 0);
+              const imgData = ctx.getImageData(0, 0, w, h);
+              const d = imgData.data;
+
+              let minX = w, minY = h, maxX = -1, maxY = -1;
+              for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                  const i = (y * w + x) * 4;
+                  const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                  const a = lum >= 220 ? 0 : lum <= 75 ? 255 : Math.round(((220 - lum) / 145) * 255);
+                  d[i + 3] = a;
+                  if (a > 12) {
+                    if (x < minX) minX = x;
+                    if (y < minY) minY = y;
+                    if (x > maxX) maxX = x;
+                    if (y > maxY) maxY = y;
+                  }
+                }
+              }
+
+              if (maxX < minX || maxY < minY) { resolve(); return; }
+              const pad = 4;
+              minX = Math.max(0, minX - pad);
+              minY = Math.max(0, minY - pad);
+              maxX = Math.min(w - 1, maxX + pad);
+              maxY = Math.min(h - 1, maxY + pad);
+              const cw = maxX - minX + 1;
+              const ch = maxY - minY + 1;
+
+              const renderTinted = (targetEl, r, g, b) => {
+                const out = document.createElement('canvas');
+                out.width = cw;
+                out.height = ch;
+                const octx = out.getContext('2d');
+                if (!octx) return;
+                const cropped = octx.createImageData(cw, ch);
+                const cd = cropped.data;
+                for (let y = 0; y < ch; y++) {
+                  for (let x = 0; x < cw; x++) {
+                    const si = ((minY + y) * w + (minX + x)) * 4;
+                    const di = (y * cw + x) * 4;
+                    cd[di] = r;
+                    cd[di + 1] = g;
+                    cd[di + 2] = b;
+                    cd[di + 3] = d[si + 3];
+                  }
+                }
+                octx.putImageData(cropped, 0, 0);
+                targetEl.src = out.toDataURL('image/png');
+                targetEl.style.filter = 'none';
+                targetEl.style.mixBlendMode = 'normal';
+              };
+
+              renderTinted(openingLogoImg, 26, 26, 20);
+              renderTinted(portalLogoImg, 255, 255, 255);
+            } catch (_) {}
+            resolve();
+          };
+          srcImg.onerror = () => resolve();
+          srcImg.src = '/assets/aistudio/Kudu_head_line_art_4f2a7a0b_de55c6c0.jpg';
+        });
+
+        heroPillVideo.muted = true;
+        heroPillVideo.playsInline = true;
+        heroPillVideo.loop = false;
+
+        heroPillVideo.addEventListener('error', () => {
+          console.warn('Opening video failed to load:', heroPillVideo.currentSrc || heroPillVideo.src);
+        });
+
+        // Expose frame-by-frame seekable video helper for recording mode
+        window.__recVideo = function (t) {
+          heroPillVideo.pause();
+          const dur = (heroPillVideo.duration && isFinite(heroPillVideo.duration))
+            ? heroPillVideo.duration
+            : 10;
+          const mod = ((Number(t) || 0) % dur + dur) % dur;
+          const target = mod + 1 / 120;
+          if (heroPillVideo.readyState >= 1) {
+            heroPillVideo.currentTime = Math.min(target, dur);
+          }
+          return target;
+        };
+
+        const DURATION = 2100;
+        let openingAnims = [];
+        let isReplaying = false;
+        let hasRevealed = false;
+        let currentBreakpointMobile = window.innerWidth <= 720;
+        let recReverseTimer = null;
+        let autoEnterTimer = null;
+        let revealTitleTimer = null;
+        let cleanupExpansionTimer = null;
+        let isExpandingFullscreen = false;
+        let expandPromise = null;
+        let expandAnims = [];
+
+        function getFontSizePx() {
+          const val = parseFloat(getComputedStyle(heroLockup).fontSize);
+          return (val && isFinite(val)) ? val : 64;
+        }
+
+        function fitOpeningWords() {
+          const isMobile = window.innerWidth <= 720;
+          wordLeft.style.transform = '';
+          wordRight.style.transform = '';
+          if (!isMobile) return;
+          const maxW = Math.max(120, window.innerWidth - 40);
+          [wordLeft, wordRight].forEach((word) => {
+            if (word.scrollWidth > maxW) {
+              const sx = (maxW / word.scrollWidth).toFixed(4);
+              word.style.transform = `scaleX(${sx})`;
+            }
+          });
+        }
+
+        function cancelOpeningAnimations() {
+          openingAnims.forEach((anim) => {
+            try { anim.cancel(); } catch (_) {}
+          });
+          openingAnims = [];
+        }
+
+        function buildOpeningTimeline() {
+          cancelOpeningAnimations();
+          fitOpeningWords();
+
+          const isMobile = window.innerWidth <= 720;
+          currentBreakpointMobile = isMobile;
+          const fs = getFontSizePx();
+          const timing = { duration: DURATION, fill: 'both', easing: 'linear' };
+
+          // Reset inline video dimensions cleanly per layout
+          if (isMobile) {
+            const pillW = Math.max(120, window.innerWidth - 40);
+            const finalH = pillW / 1.85;
+            heroPillVideo.style.width = pillW + 'px';
+            heroPillVideo.style.height = finalH + 'px';
+            heroPillVideo.style.top = '0px';
+            heroPillVideo.style.transform = 'translateX(-50%)';
+
+            openingAnims.push(
+              heroPill.animate([
+                { offset: 0,    width: pillW + 'px', height: '1.5px',               clipPath: 'inset(0 50%)', easing: 'linear' },
+                { offset: 0.14, width: pillW + 'px', height: '1.5px',               clipPath: 'inset(0 0%)',  easing: 'cubic-bezier(.5,0,.3,1)' },
+                { offset: 0.30, width: pillW + 'px', height: (finalH * 0.10) + 'px', clipPath: 'inset(0 0%)',  easing: 'cubic-bezier(.45,0,.3,1)' },
+                { offset: 0.58, width: pillW + 'px', height: (finalH * 0.55) + 'px', clipPath: 'inset(0 0%)',  easing: 'cubic-bezier(.4,0,.2,1)' },
+                { offset: 1,    width: pillW + 'px', height: finalH + 'px',         clipPath: 'inset(0 0%)' }
+              ], timing)
+            );
+
+            openingAnims.push(
+              heroLockup.animate([
+                { offset: 0,    gap: '0.03em' },
+                { offset: 0.14, gap: '0.03em', easing: 'cubic-bezier(.45,0,.3,1)' },
+                { offset: 1,    gap: '0.1em' }
+              ], timing)
+            );
+          } else {
+            const hPx = (1.81 * fs) + 'px';
+            heroPillVideo.style.width = '100%';
+            heroPillVideo.style.height = '100%';
+            heroPillVideo.style.top = '50%';
+            heroPillVideo.style.transform = 'translate(-50%, -50%)';
+
+            openingAnims.push(
+              heroPill.animate([
+                { offset: 0,    width: (0.012 * fs) + 'px', height: hPx, clipPath: 'inset(50% 0)', easing: 'linear' },
+                { offset: 0.14, width: (0.012 * fs) + 'px', height: hPx, clipPath: 'inset(0% 0)',  easing: 'cubic-bezier(.5,0,.3,1)' },
+                { offset: 0.30, width: (0.16 * fs)  + 'px', height: hPx, clipPath: 'inset(0% 0)',  easing: 'cubic-bezier(.45,0,.3,1)' },
+                { offset: 0.58, width: (1.81 * fs)  + 'px', height: hPx, clipPath: 'inset(0% 0)',  easing: 'cubic-bezier(.4,0,.2,1)' },
+                { offset: 1,    width: (3.62 * fs)  + 'px', height: hPx, clipPath: 'inset(0% 0)' }
+              ], timing)
+            );
+
+            openingAnims.push(
+              heroLockup.animate([
+                { offset: 0,    gap: '0.026em' },
+                { offset: 0.14, gap: '0.026em', easing: 'cubic-bezier(.45,0,.3,1)' },
+                { offset: 0.58, gap: '0.05em',  easing: 'cubic-bezier(.4,0,.2,1)' },
+                { offset: 1,    gap: '0.085em' }
+              ], timing)
+            );
+          }
+
+          // Hairline overlay fades between 14% and 30% (video never fades)
+          openingAnims.push(
+            heroHairline.animate([
+              { offset: 0,    opacity: 1 },
+              { offset: 0.14, opacity: 1, easing: 'cubic-bezier(.4,0,.2,1)' },
+              { offset: 0.30, opacity: 0 },
+              { offset: 1,    opacity: 0 }
+            ], timing)
+          );
+
+          // Paper background fades in between 45% and 78%
+          openingAnims.push(
+            paperBg.animate([
+              { offset: 0,    opacity: 0 },
+              { offset: 0.45, opacity: 0, easing: 'cubic-bezier(.4,0,.2,1)' },
+              { offset: 0.78, opacity: 1 },
+              { offset: 1,    opacity: 1 }
+            ], timing)
+          );
+
+          // Navigation enters from top 50%-86%
+          openingAnims.push(
+            openingNav.animate([
+              { offset: 0,    transform: 'translateY(-140%)' },
+              { offset: 0.50, transform: 'translateY(-140%)', easing: 'cubic-bezier(.2,.8,.2,1)' },
+              { offset: 0.86, transform: 'translateY(0%)' },
+              { offset: 1,    transform: 'translateY(0%)' }
+            ], timing)
+          );
+
+          // Footer enters from bottom 52%-90%
+          openingAnims.push(
+            openingFooter.animate([
+              { offset: 0,    transform: 'translateY(160%)' },
+              { offset: 0.52, transform: 'translateY(160%)', easing: 'cubic-bezier(.2,.8,.2,1)' },
+              { offset: 0.90, transform: 'translateY(0%)' },
+              { offset: 1,    transform: 'translateY(0%)' }
+            ], timing)
+          );
+
+          // Footer horizontal rule draws from centre 40%-95%
+          openingAnims.push(
+            footerRule.animate([
+              { offset: 0,    transform: 'scaleX(0)' },
+              { offset: 0.40, transform: 'scaleX(0)', easing: 'cubic-bezier(.4,0,.2,1)' },
+              { offset: 0.95, transform: 'scaleX(1)' },
+              { offset: 1,    transform: 'scaleX(1)' }
+            ], timing)
+          );
+
+          // Navigation and footer icons fade in after 80%
+          openingIcons.forEach((icon) => {
+            openingAnims.push(
+              icon.animate([
+                { offset: 0,    opacity: 0 },
+                { offset: 0.80, opacity: 0, easing: 'cubic-bezier(.2,0,.2,1)' },
+                { offset: 1,    opacity: 1 }
+              ], timing)
+            );
+          });
+        }
+
+        function playForwardTimeline() {
+          openingAnims.forEach((anim) => {
+            anim.playbackRate = 1;
+            anim.currentTime = 0;
+            anim.play();
+          });
+          return Promise.all(openingAnims.map((a) => a.finished)).then(() => {
+            hasRevealed = true;
+          }).catch(() => {});
+        }
+
+        function reverseTimeline() {
+          openingAnims.forEach((anim) => {
+            anim.currentTime = DURATION;
+            anim.playbackRate = -1;
+            anim.play();
+          });
+          return Promise.all(openingAnims.map((a) => a.finished)).catch(() => {});
+        }
+
+        function setCompletedStateImmediate() {
+          openingAnims.forEach((anim) => {
+            anim.playbackRate = 1;
+            anim.currentTime = DURATION;
+            anim.pause();
+          });
+          hasRevealed = true;
+        }
+
+        function cancelHeroRevealTimer() {
+          if (revealTitleTimer) {
+            clearTimeout(revealTitleTimer);
+            revealTitleTimer = null;
+          }
+        }
+
+        function clearExpansion() {
+          if (cleanupExpansionTimer) {
+            clearTimeout(cleanupExpansionTimer);
+            cleanupExpansionTimer = null;
+          }
+          expandAnims.forEach((anim) => {
+            try { anim.cancel(); } catch (_) {}
+          });
+          expandAnims = [];
+          isExpandingFullscreen = false;
+          expandPromise = null;
+          heroPill.style.position = '';
+          heroPill.style.zIndex = '';
+          heroPill.style.margin = '';
+          openingSection.classList.remove('is-expanding');
+        }
+
+        function expandPillToFullscreen() {
+          if (expandPromise) return expandPromise;
+          if (isReplaying || portalActivated) return Promise.resolve();
+          clearExpansion();
+          isExpandingFullscreen = true;
+
+          const isMobile = window.innerWidth <= 720;
+          const wipeTiming = { duration: 380, fill: 'both', easing: 'cubic-bezier(.65, 0, .35, 1)' };
+          const expandTiming = { duration: 820, fill: 'both', easing: 'cubic-bezier(.4, 0, .2, 1)' };
+
+          // Step 1: Wipe only the opening wordmark text while keeping flex positions locked (no jump/glitch)
+          const leftWipe = isMobile
+            ? [{ clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)' }]
+            : [{ clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 100% 0% 0%)' }];
+          const rightWipe = isMobile
+            ? [{ clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(100% 0% 0% 0%)' }]
+            : [{ clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 100%)' }];
+
+          const wipeAnims = [
+            wordLeft.animate(leftWipe, wipeTiming),
+            wordRight.animate(rightWipe, wipeTiming)
+          ];
+          expandAnims.push(...wipeAnims);
+
+          expandPromise = Promise.all(wipeAnims.map((a) => a.finished)).then(() => {
+            if (!isExpandingFullscreen || isReplaying || portalActivated) return;
+
+            // Step 2: Expand pill smoothly to fullscreen over the opening chrome
+            const rect = heroPill.getBoundingClientRect();
+            const videoRect = heroPillVideo.getBoundingClientRect();
+            const lockupStyle = getComputedStyle(heroLockup);
+            const hasTransform = lockupStyle.transform && lockupStyle.transform !== 'none';
+            const lockupRect = heroLockup.getBoundingClientRect();
+            const originX = hasTransform ? lockupRect.left : 0;
+            const originY = hasTransform ? lockupRect.top : 0;
+
+            const startLeft = (rect.left - originX) + 'px';
+            const startTop = (rect.top - originY) + 'px';
+            const endLeft = (-originX) + 'px';
+            const endTop = (-originY) + 'px';
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const startRadius = Math.round(Math.min(rect.width, rect.height) / 2) + 'px';
+
+            openingSection.classList.add('is-expanding');
+            heroPill.style.position = 'fixed';
+            heroPill.style.zIndex = '30';
+            heroPill.style.margin = '0';
+
+            const pillExpandAnims = [
+              heroPill.animate([
+                {
+                  left: startLeft,
+                  top: startTop,
+                  width: rect.width + 'px',
+                  height: rect.height + 'px',
+                  borderRadius: startRadius,
+                  clipPath: 'inset(0 0%)'
+                },
+                {
+                  left: endLeft,
+                  top: endTop,
+                  width: vw + 'px',
+                  height: vh + 'px',
+                  borderRadius: '0px',
+                  clipPath: 'inset(0 0%)'
+                }
+              ], expandTiming),
+              heroPillVideo.animate([
+                {
+                  width: videoRect.width + 'px',
+                  height: videoRect.height + 'px',
+                  top: hasTransform ? '0px' : '50%',
+                  transform: hasTransform ? 'translateX(-50%)' : 'translate(-50%, -50%)'
+                },
+                {
+                  width: vw + 'px',
+                  height: vh + 'px',
+                  top: '50%',
+                  transform: 'translate(-50%, -50%)'
+                }
+              ], expandTiming)
+            ];
+            expandAnims.push(...pillExpandAnims);
+            return Promise.all(pillExpandAnims.map((a) => a.finished));
+          }).catch(() => {});
+
+          return expandPromise;
+        }
+
+        function scheduleHeroTransition() {
+          if (autoEnterTimer) clearTimeout(autoEnterTimer);
+          if (isRecMode || reduceMotionQuery.matches) return;
+          autoEnterTimer = setTimeout(() => {
+            autoEnterTimer = null;
+            if (!isReplaying && !portalActivated) {
+              enterDestinationPortal('nairobi');
+            }
+          }, 700);
+        }
+
+        async function replayOpening() {
+          if (isReplaying || reduceMotionQuery.matches) return;
+          if (autoEnterTimer) {
+            clearTimeout(autoEnterTimer);
+            autoEnterTimer = null;
+          }
+          cancelHeroRevealTimer();
+          clearExpansion();
+          isReplaying = true;
+          await reverseTimeline();
+          heroPillVideo.currentTime = 0;
+          heroPillVideo.play().catch(() => {});
+          await playForwardTimeline();
+          isReplaying = false;
+          scheduleHeroTransition();
+        }
+
+        speakerBtn.addEventListener('click', () => {
+          const isMuted = speakerBtn.classList.toggle('is-muted');
+          speakerBtn.setAttribute('aria-pressed', String(!isMuted));
+          heroPillVideo.muted = true; // Video always remains silent
+        });
+
+        // Handle resize cleanly without partial/distorted animation states
+        let resizeRaf = 0;
+        function handleOpeningResize() {
+          if (resizeRaf) cancelAnimationFrame(resizeRaf);
+          resizeRaf = requestAnimationFrame(() => {
+            if (recReverseTimer) {
+              clearTimeout(recReverseTimer);
+              recReverseTimer = null;
+            }
+            if (!portalActivated) {
+              cancelHeroRevealTimer();
+              clearExpansion();
+            }
+            const wasRunning = openingAnims.some((a) => a.playState === 'running');
+            const targetTime = (hasRevealed || wasRunning || reduceMotionQuery.matches) ? DURATION : 0;
+            isReplaying = false;
+
+            buildOpeningTimeline();
+            openingAnims.forEach((anim) => {
+              anim.playbackRate = 1;
+              anim.currentTime = targetTime;
+              anim.pause();
+            });
+            if (targetTime === DURATION) hasRevealed = true;
+          });
+        }
+        window.addEventListener('resize', handleOpeningResize);
+
+        reduceMotionQuery.addEventListener('change', () => {
+          if (reduceMotionQuery.matches) {
+            if (autoEnterTimer) {
+              clearTimeout(autoEnterTimer);
+              autoEnterTimer = null;
+            }
+            heroPillVideo.pause();
+            setCompletedStateImmediate();
+            if (!isRecMode && !portalActivated) {
+              enterDestinationPortal('nairobi');
+            }
+          }
+        });
+
+        async function bootOpening() {
+          const fontsTimeout = new Promise((r) => setTimeout(r, 1500));
+          await Promise.all([
+            Promise.race([document.fonts.ready, fontsTimeout]),
+            logoReadyPromise
+          ]);
+          buildOpeningTimeline();
+
+          if (reduceMotionQuery.matches) {
+            heroPillVideo.pause();
+            setCompletedStateImmediate();
+            if (!isRecMode) {
+              enterDestinationPortal('nairobi');
+            }
+            return;
+          }
+
+          if (isRecMode) {
+            heroPillVideo.pause();
+            playForwardTimeline();
+            recReverseTimer = setTimeout(() => {
+              reverseTimeline();
+            }, 4900);
+            return;
+          }
+
+          heroPillVideo.play().catch(() => {});
+          await playForwardTimeline();
+          scheduleHeroTransition();
+        }
+
+        /* =========================================================
+           2. PRESERVED DESTINATION PORTAL EXPERIENCE
+           ========================================================= */
+        const states = {
+          nairobi: {
+            lines: ['ADVENTURES', 'UNLIMITED'],
+            background: 'start-background'
+          },
+          naivasha: {
+            lines: ['ADVENTURES', 'UNLIMITED'],
+            background: 'naivasha-background'
+          },
+          mara: {
+            lines: ['ADVENTURES', 'UNLIMITED'],
+            background: 'mara-background'
+          }
+        };
+
+        const experience = document.querySelector('.experience');
+        const backgrounds = Array.from(document.querySelectorAll('.background'));
+        const planetTitle = document.getElementById('planet-title');
+
+        backgrounds.forEach((v) => {
+          v.muted = true;
+          v.playsInline = true;
+          v.loop = false;
+          v.addEventListener('error', () => {
+            console.warn('Asset failed to load:', v.id, v.currentSrc || v.getAttribute('src'));
+          });
+        });
+
+        let current = 'nairobi';
+        let portalActivated = false;
+
+        function fitTitle() {
+          planetTitle.style.fontSize = '';
+          const vw = window.innerWidth;
+          const contentStyle = getComputedStyle(document.querySelector('.planet-content'));
+          const padL = parseFloat(contentStyle.left) || 28;
+          const padR = parseFloat(contentStyle.right) || 28;
+          const maxW = vw - padL - padR;
+          const sw = planetTitle.scrollWidth;
+          if (maxW > 40 && sw > maxW) {
+            const basePx = parseFloat(getComputedStyle(planetTitle).fontSize);
+            planetTitle.style.fontSize = Math.floor(basePx * (maxW / sw)) + 'px';
+          }
+        }
+
+        function render() {
+          const state = states[current];
+          experience.dataset.planet = current;
+          planetTitle.replaceChildren(
+            ...state.lines.map((line) => {
+              const span = document.createElement('span');
+              span.className = 'hero-title-line';
+              span.textContent = line;
+              return span;
+            })
+          );
+
+          backgrounds.forEach((bg) => {
+            const match = bg.id === state.background;
+            bg.classList.toggle('is-visible', match);
+            bg.loop = false;
+            if (match && portalActivated && !reduceMotionQuery.matches) {
+              if (!bg.ended) bg.play().catch(() => {});
+            } else {
+              bg.pause();
+            }
+          });
+
+          fitTitle();
+        }
+
+        function revealPlanetContent() {
+          experience.classList.remove('content-revealing');
+          void experience.offsetWidth;
+          experience.classList.add('content-revealing');
+        }
+
+        async function enterDestinationPortal(targetState = 'nairobi') {
+          if (autoEnterTimer) {
+            clearTimeout(autoEnterTimer);
+            autoEnterTimer = null;
+          }
+          cancelHeroRevealTimer();
+
+          if (!reduceMotionQuery.matches && !openingSection.classList.contains('is-hidden')) {
+            await expandPillToFullscreen();
+          }
+
+          current = targetState;
+          portalActivated = true;
+          experience.classList.remove('content-revealing');
+          render();
+
+          const state = states[current];
+          const activeBg = document.getElementById(state.background);
+          if (activeBg && !reduceMotionQuery.matches) {
+            activeBg.loop = false;
+            if (heroPillVideo.readyState >= 1) {
+              activeBg.currentTime = heroPillVideo.currentTime;
+            }
+            if (!heroPillVideo.ended) {
+              activeBg.play().catch(() => {});
+            }
+          }
+
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+          openingSection.classList.add('is-hidden');
+
+          cleanupExpansionTimer = setTimeout(() => {
+            cleanupExpansionTimer = null;
+            if (!portalActivated) return;
+            heroPillVideo.pause();
+            clearExpansion();
+          }, 700);
+
+          window.scrollTo(0, 0);
+          document.body.classList.add('portal-ready');
+          document.documentElement.classList.add('scroll-unlocked');
+          window.dispatchEvent(new CustomEvent('tau:portal-ready'));
+          if (reduceMotionQuery.matches) {
+            experience.classList.add('content-revealing');
+          } else {
+            // Reveal ADVENTURES UNLIMITED from the bottom edge as the very last hero element
+            revealTitleTimer = setTimeout(() => {
+              revealTitleTimer = null;
+              revealPlanetContent();
+            }, 920);
+          }
+        }
+
+        function returnToOpening() {
+          portalActivated = false;
+          setDrawerOpen(false);
+          cancelHeroRevealTimer();
+          clearExpansion();
+          experience.classList.remove('content-revealing');
+          document.body.classList.remove('portal-ready');
+          document.documentElement.classList.remove('scroll-unlocked');
+          window.dispatchEvent(new CustomEvent('tau:portal-reset'));
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          backgrounds.forEach((bg) => bg.pause());
+          openingSection.classList.remove('is-hidden');
+          if (!reduceMotionQuery.matches && !isRecMode && !heroPillVideo.ended) {
+            heroPillVideo.play().catch(() => {});
+          }
+        }
+
+        // Handle returning home from an editorial subpage back onto the preserved hero
+        window.addEventListener('tau:return-home', () => {
+          document.body.classList.remove('is-subpage');
+          if (!portalActivated) {
+            if (autoEnterTimer) {
+              clearTimeout(autoEnterTimer);
+              autoEnterTimer = null;
+            }
+            openingSection.classList.add('is-hidden');
+            portalActivated = true;
+            current = 'nairobi';
+            render();
+            const startBg = document.getElementById('start-background');
+            if (startBg && !reduceMotionQuery.matches && !startBg.ended) {
+              startBg.play().catch(() => {});
+            }
+            document.body.classList.add('portal-ready');
+            document.documentElement.classList.add('scroll-unlocked');
+            experience.classList.add('content-revealing');
+            window.dispatchEvent(new CustomEvent('tau:portal-ready'));
+          }
+        });
+
+        // Hero Nav & Mobile Drawer interactions
+        const portalMenuBtn = document.getElementById('portal-menu-btn');
+        const portalDrawer = document.getElementById('portal-mobile-drawer');
+        const portalDrawerClose = document.getElementById('portal-drawer-close');
+
+        function setDrawerOpen(open) {
+          if (!portalDrawer || !portalMenuBtn) return;
+          portalDrawer.classList.toggle('is-open', open);
+          portalDrawer.setAttribute('aria-hidden', String(!open));
+          portalMenuBtn.setAttribute('aria-expanded', String(open));
+        }
+
+        if (portalMenuBtn) {
+          portalMenuBtn.addEventListener('click', () => setDrawerOpen(true));
+        }
+        if (portalDrawerClose) {
+          portalDrawerClose.addEventListener('click', () => setDrawerOpen(false));
+        }
+        if (portalDrawer) {
+          portalDrawer.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setDrawerOpen(false));
+          });
+        }
+        document.querySelectorAll('[data-scroll-destinations="true"]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            setDrawerOpen(false);
+            const target = document.getElementById('explore-the-wild');
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth' });
+            } else {
+              window.location.hash = '#/destinations';
+            }
+          });
+        });
+
+        // Triggers
+        heroPill.addEventListener('click', () => enterDestinationPortal('nairobi'));
+        document.getElementById('opening-brand-link').addEventListener('click', (e) => {
+          e.preventDefault();
+        });
+        document.getElementById('portal-logo-link').addEventListener('click', (e) => {
+          e.preventDefault();
+          returnToOpening();
+        });
+
+        window.addEventListener('resize', fitTitle);
+
+        // Boot
+        backgrounds.forEach((bg) => {
+          bg.pause();
+          bg.currentTime = 0;
+        });
+        render();
+        if (!isDirectSubpage) {
+          bootOpening();
+        } else {
+          heroPillVideo.pause();
+          openingSection.classList.add('is-hidden');
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

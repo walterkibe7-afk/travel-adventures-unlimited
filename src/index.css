@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@layer base {
+  .editorial-shell {
+    --ed-cream: #ECE3D1;
+    --ed-cream-dark: #E6DCC8;
+    --ed-plum: #43282A;
+    --ed-rust: #A86438;
+    --ed-ink: #1F1918;
+    --ed-body: rgba(31, 25, 24, 0.72);
+    --ed-hairline: rgba(31, 25, 24, 0.16);
+
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--ed-cream);
+    color: var(--ed-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .editorial-shell h1,
+  .editorial-shell h2,
+  .editorial-shell h3,
+  .editorial-shell h4 {
+    font-family: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  }
+
+  .editorial-shell nav {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+.font-editorial {
+  font-family: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+}
+
+.font-sans-editorial {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.ed-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.ed-body {
+  font-family: 'Manrope', sans-serif;
+  color: rgba(31, 25, 24, 0.72);
+  line-height: 1.75;
+}
+
+.ed-hairline {
+  border-color: rgba(31, 25, 24, 0.16);
+}
+
+/* Letter-by-letter typography reveal */
+.ed-char-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.ed-char {
+  display: inline-block;
+  transform: translate3d(0, 0.58em, 0) rotate(4deg);
+  filter: blur(4px);
+  opacity: 0;
+  transition-property: transform, filter, opacity;
+  transition-duration: 760ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.ed-char.is-visible {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  filter: blur(0);
+  opacity: 1;
+}
+
+/* Image clip-path wipes */
+.ed-clip-frame {
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-clip-frame.from-left {
+  clip-path: inset(0 100% 0 0);
+}
+
+.ed-clip-frame.from-right {
+  clip-path: inset(0 0 0 100%);
+}
+
+.ed-clip-frame.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+.ed-clip-img {
+  transform: scale(1.25);
+  transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1), filter 1.2s ease;
+  will-change: transform;
+}
+
+.ed-clip-frame.is-visible .ed-clip-img {
+  transform: scale(1);
+}
+
+/* Circular photographic insert animations */
+.ed-circle-wrap {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  transform: scale(0);
+  transition: transform 1s cubic-bezier(0.34, 1.32, 0.64, 1);
+  will-change: transform;
+}
+
+.ed-circle-wrap.is-visible {
+  transform: scale(1);
+}
+
+.ed-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.5);
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ed-circle-wrap.is-visible .ed-circle-img {
+  transform: scale(1);
+}
+
+/* Magazine page-turn entrance */
+@keyframes ed-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ed-page-transition {
+  animation: ed-page-enter 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Slow decorative ring rotation */
+@keyframes ed-slow-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ed-rotate-slow {
+  animation: ed-slow-rotate 48s linear infinite;
+}
+
+/* Subtle SVG fractal noise overlay */
+.ed-grain-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-repeat: repeat;
+}
+
+body.is-subpage .ed-grain-overlay {
+  position: fixed;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .ed-char {
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .ed-clip-frame {
+    clip-path: inset(0) !important;
+    transition: none !important;
+  }
+  .ed-clip-img,
+  .ed-circle-wrap,
+  .ed-circle-img {
+    transform: none !important;
+    transition: none !important;
+  }
+  .ed-rotate-slow,
+  .ed-page-transition {
+    animation: none !important;
+  }
+}

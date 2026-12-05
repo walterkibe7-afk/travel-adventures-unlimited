@@ -1,0 +1,6 @@
+{
+  "name": "Travel Adventures Unlimited",
+  "description": "Day trips and safaris in Kenya with Travel Adventures Unlimited.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
