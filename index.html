@@ -8,6 +8,7 @@
     <meta property="og:title" content="Travel Adventures Unlimited | Day Trips &amp; Safaris in Kenya" />
     <meta property="og:description" content="Day trips and safaris in Kenya with Travel Adventures Unlimited." />
     <meta property="og:type" content="website" />
+    <link rel="preload" as="image" href="/assets/videos/hero-poster.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -531,10 +532,13 @@
       .planet-content {
         left: clamp(28px, 4vw, 58px);
         right: clamp(28px, 3vw, 44px);
-        bottom: clamp(24px, 3vh, 30px);
+        top: 50%;
+        bottom: auto;
         display: flex;
-        justify-content: flex-start;
-        align-items: flex-end;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        transform: translateY(-50%);
       }
       .title-block {
         min-width: 0;
@@ -550,7 +554,7 @@
         text-transform: uppercase;
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         transform: translate3d(0, calc(100% + 56px), 0);
         opacity: 0;
       }
@@ -593,8 +597,12 @@
         .planet-content {
           left: 18px;
           right: 18px;
-          bottom: max(20px, env(safe-area-inset-bottom, 0px), 3vh);
-          display: block;
+          top: 50%;
+          bottom: auto;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          transform: translateY(-50%);
         }
         .planet-content h1 {
           font-size: clamp(32px, min(11vw, 10.5vh), 68px);
@@ -633,7 +641,7 @@
         <div class="hero-lockup" id="hero-lockup">
           <span class="hero-word" id="word-left">ADVENTURES</span>
           <button class="hero-pill" id="hero-pill" type="button" aria-label="Explore Kenya destinations">
-            <video class="hero-pill-video" id="hero-pill-video" muted playsinline preload="metadata">
+            <video class="hero-pill-video" id="hero-pill-video" muted playsinline preload="auto" poster="/assets/videos/hero-poster.jpg">
               <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
               <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
             </video>
@@ -665,15 +673,15 @@
     <!-- PRESERVED KENYA DESTINATION PORTAL EXPERIENCE -->
     <main class="experience" data-planet="nairobi">
       <div class="backgrounds" aria-hidden="true">
-        <video id="start-background" class="background is-visible" muted playsinline preload="none">
+        <video id="start-background" class="background is-visible" muted playsinline preload="none" poster="/assets/videos/hero-poster.jpg">
           <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
           <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
         </video>
-        <video id="naivasha-background" class="background" muted playsinline preload="none">
+        <video id="naivasha-background" class="background" muted playsinline preload="none" poster="/assets/videos/hero-poster.jpg">
           <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
           <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
         </video>
-        <video id="mara-background" class="background" muted playsinline preload="none">
+        <video id="mara-background" class="background" muted playsinline preload="none" poster="/assets/videos/hero-poster.jpg">
           <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
           <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
         </video>
