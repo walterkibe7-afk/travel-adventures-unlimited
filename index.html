@@ -633,7 +633,10 @@
         <div class="hero-lockup" id="hero-lockup">
           <span class="hero-word" id="word-left">ADVENTURES</span>
           <button class="hero-pill" id="hero-pill" type="button" aria-label="Explore Kenya destinations">
-            <video class="hero-pill-video" id="hero-pill-video" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
+            <video class="hero-pill-video" id="hero-pill-video" muted playsinline preload="metadata">
+              <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
+              <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
+            </video>
             <span class="hero-hairline" id="hero-hairline" aria-hidden="true"></span>
           </button>
           <span class="hero-word" id="word-right">UNLIMITED</span>
@@ -662,9 +665,18 @@
     <!-- PRESERVED KENYA DESTINATION PORTAL EXPERIENCE -->
     <main class="experience" data-planet="nairobi">
       <div class="backgrounds" aria-hidden="true">
-        <video id="start-background" class="background is-visible" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
-        <video id="naivasha-background" class="background" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="none"></video>
-        <video id="mara-background" class="background" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="none"></video>
+        <video id="start-background" class="background is-visible" muted playsinline preload="none">
+          <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
+          <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
+        </video>
+        <video id="naivasha-background" class="background" muted playsinline preload="none">
+          <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
+          <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
+        </video>
+        <video id="mara-background" class="background" muted playsinline preload="none">
+          <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
+          <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
+        </video>
       </div>
       <div class="shade" aria-hidden="true"></div>
 

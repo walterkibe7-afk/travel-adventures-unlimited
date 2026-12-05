@@ -1,0 +1,6 @@
+# Cloudflare Pages — build & publish settings
+# Publishes the Vite build output (`dist`) to the Pages edge CDN.
+
+[build]
+  command = "npm run build"
+  output-directory = "dist"

@@ -1,0 +1,9 @@
+# Cloudflare Pages Edge CDN — video asset cache headers
+# ------------------------------------------------------------------
+# Serve all MP4 video assets from the Cloudflare edge CDN with a
+# long-lived cache so playback is fast and never loads from a slow
+# external origin server. Filenames are resolution-versioned
+# (hero-480p.mp4, hero-720p.mp4) so they are effectively immutable.
+
+/assets/videos/*
+  Cache-Control: public, max-age=31536000
