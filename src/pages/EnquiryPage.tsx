@@ -95,11 +95,11 @@ export function EnquiryPage({ initialDestination }: EnquiryPageProps) {
   };
 
   return (
-    <section className="mx-auto max-w-[1440px] px-6 pb-24 pt-12 lg:px-12 lg:pt-16">
-      <div className="grid items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
+    <section className="mx-auto max-w-[1440px] px-6 pb-20 pt-10 md:px-10 md:pb-24 md:pt-14 lg:px-12 lg:pt-16">
+      <div className="grid items-stretch gap-10 md:grid-cols-12 md:gap-10 lg:gap-16">
         {/* Left: Split Destination Photograph */}
-        <div className="flex flex-col justify-between lg:col-span-5">
-          <div className="lg:sticky lg:top-24">
+        <div className="flex flex-col justify-between md:col-span-5">
+          <div className="md:sticky md:top-24">
             <RevealImage
               key={previewPhoto.src}
               src={previewPhoto.src}
@@ -107,7 +107,7 @@ export function EnquiryPage({ initialDestination }: EnquiryPageProps) {
               variant="vertical"
               immediate
               parallaxPx={12}
-              className="aspect-[3/4] w-full"
+              className="aspect-[16/10] w-full md:aspect-[3/4]"
               caption={previewPhoto.caption}
             />
             <div className="mt-6 border-t border-[rgba(31,25,24,0.16)] pt-4 text-xs leading-relaxed text-[rgba(31,25,24,0.68)]">
@@ -118,17 +118,17 @@ export function EnquiryPage({ initialDestination }: EnquiryPageProps) {
         </div>
 
         {/* Right: Quotation Request Form */}
-        <div className="lg:col-span-7">
+        <div className="md:col-span-7">
           <FadeInBlock>
             <p className="ed-label text-[#A86438]">Booking Enquiry · Quotation Request</p>
           </FadeInBlock>
           <EditorialHeading
             lines={['Request A', 'Custom Quotation']}
             immediate
-            className="mt-4 text-[clamp(2.5rem,5.5vw,4.6rem)] leading-[0.96] text-[#1F1918]"
+            className="mt-4 text-[clamp(2.4rem,5.5vw,4.6rem)] leading-[0.96] text-[#1F1918]"
           />
           <FadeInBlock delayMs={180} className="mt-5 max-w-xl">
-            <p className="ed-body text-base">
+            <p className="ed-body text-[15px] md:text-base">
               Share your preferred Kenyan park, travel dates, and party size. Our desk prepares an
               itemised quotation tailored to your trip.
             </p>

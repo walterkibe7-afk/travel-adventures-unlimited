@@ -139,37 +139,38 @@ export function SafariGallery({
       aria-label="Safari Wildlife Masonry Gallery"
       className={`border-t border-[rgba(31,25,24,0.16)] bg-[#ECE3D1] py-20 lg:py-32 ${className}`}
     >
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
         {/* Editorial Section Header */}
-        <div className="grid items-end gap-8 border-b border-[rgba(31,25,24,0.16)] pb-12 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-7">
+        <div className="grid items-end gap-8 border-b border-[rgba(31,25,24,0.16)] pb-12 md:grid-cols-12">
+          <div className="min-w-0 md:col-span-7">
             <FadeInBlock>
               <p className="ed-label text-[#A86438]">{kicker}</p>
             </FadeInBlock>
             <EditorialHeading
               as="h2"
               lines={headingLines}
-              className="mt-4 text-[clamp(2.3rem,4.6vw,4.2rem)] leading-[0.98] tracking-[-0.02em] text-[#1F1918]"
+              className="mt-4 text-[clamp(2.2rem,4.6vw,4.2rem)] leading-[0.98] tracking-[-0.02em] text-[#1F1918]"
             />
           </div>
 
-          <FadeInBlock delayMs={150} className="lg:col-span-5">
+          <FadeInBlock delayMs={150} className="md:col-span-5">
             <p className="ed-body max-w-md text-sm lg:text-base">{introCopy}</p>
           </FadeInBlock>
         </div>
 
-        {/* Responsive Editorial Masonry Columns */}
-        <div className="mt-14 columns-1 gap-6 sm:columns-2 lg:columns-3 lg:gap-8">
+        {/* Responsive Editorial Masonry Stacks (1 col mobile, 2 cols tablet, 3 cols desktop) */}
+        {/* Mobile single column */}
+        <div className="mt-12 flex flex-col gap-10 md:hidden">
           {items.map((item, idx) => {
             const aspectClass =
-              item.orientation === 'portrait' ? 'aspect-[3/4]' : 'aspect-[4/3]';
+              item.orientation === 'portrait' ? 'aspect-[4/5]' : 'aspect-[4/3]';
             const revealVariant =
               idx % 3 === 1 ? 'left' : idx % 3 === 2 ? 'right' : 'vertical';
 
             return (
               <article
                 key={item.id}
-                className="mb-8 break-inside-avoid border-b border-[rgba(31,25,24,0.16)] pb-6 last:mb-0"
+                className="border-b border-[rgba(31,25,24,0.16)] pb-6 last:border-b-0 last:pb-0"
               >
                 <button
                   type="button"
@@ -181,14 +182,12 @@ export function SafariGallery({
                     src={item.src}
                     alt={item.alt}
                     variant={revealVariant}
-                    parallaxPx={12}
+                    parallaxPx={8}
                     className={`${aspectClass} w-full cursor-zoom-in transition-opacity duration-300 group-hover:opacity-92`}
                   />
 
                   <div className="mt-3.5 flex items-baseline justify-between gap-4">
-                    <span className="ed-label tabular-nums text-[#A86438]">
-                      {item.plate}
-                    </span>
+                    <span className="ed-label tabular-nums text-[#A86438]">{item.plate}</span>
                     {item.locationHint && (
                       <span className="ed-label text-[rgba(31,25,24,0.52)]">
                         {item.locationHint}
@@ -203,6 +202,114 @@ export function SafariGallery({
               </article>
             );
           })}
+        </div>
+
+        {/* Tablet 2-column masonry */}
+        <div className="mt-14 hidden grid-cols-2 items-start gap-7 md:grid lg:hidden">
+          {[0, 1].map((colIdx) => (
+            <div key={colIdx} className={`flex flex-col gap-8 ${colIdx === 1 ? 'mt-10' : ''}`}>
+              {items
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ idx }) => idx % 2 === colIdx)
+                .map(({ item, idx }) => {
+                  const aspectClass =
+                    item.orientation === 'portrait' ? 'aspect-[3/4]' : 'aspect-[4/3]';
+                  const revealVariant =
+                    idx % 3 === 1 ? 'left' : idx % 3 === 2 ? 'right' : 'vertical';
+
+                  return (
+                    <article
+                      key={item.id}
+                      className="border-b border-[rgba(31,25,24,0.16)] pb-6"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        aria-label={`Inspect ${item.plate}: ${item.alt}`}
+                        className="group block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#43282A]"
+                      >
+                        <RevealImage
+                          src={item.src}
+                          alt={item.alt}
+                          variant={revealVariant}
+                          parallaxPx={10}
+                          className={`${aspectClass} w-full cursor-zoom-in transition-opacity duration-300 group-hover:opacity-92`}
+                        />
+
+                        <div className="mt-3.5 flex items-baseline justify-between gap-4">
+                          <span className="ed-label tabular-nums text-[#A86438]">
+                            {item.plate}
+                          </span>
+                          {item.locationHint && (
+                            <span className="ed-label text-[rgba(31,25,24,0.52)]">
+                              {item.locationHint}
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="mt-2 font-sans-editorial text-[13px] leading-relaxed text-[rgba(31,25,24,0.72)] transition-colors group-hover:text-[#1F1918]">
+                          {item.caption}
+                        </p>
+                      </button>
+                    </article>
+                  );
+                })}
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop 3-column masonry */}
+        <div className="mt-14 hidden grid-cols-3 items-start gap-8 lg:grid">
+          {[0, 1, 2].map((colIdx) => (
+            <div key={colIdx} className={`flex flex-col gap-9 ${colIdx === 1 ? 'mt-8' : ''}`}>
+              {items
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ idx }) => idx % 3 === colIdx)
+                .map(({ item, idx }) => {
+                  const aspectClass =
+                    item.orientation === 'portrait' ? 'aspect-[3/4]' : 'aspect-[4/3]';
+                  const revealVariant =
+                    idx % 3 === 1 ? 'left' : idx % 3 === 2 ? 'right' : 'vertical';
+
+                  return (
+                    <article
+                      key={item.id}
+                      className="border-b border-[rgba(31,25,24,0.16)] pb-6"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        aria-label={`Inspect ${item.plate}: ${item.alt}`}
+                        className="group block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#43282A]"
+                      >
+                        <RevealImage
+                          src={item.src}
+                          alt={item.alt}
+                          variant={revealVariant}
+                          parallaxPx={12}
+                          className={`${aspectClass} w-full cursor-zoom-in transition-opacity duration-300 group-hover:opacity-92`}
+                        />
+
+                        <div className="mt-3.5 flex items-baseline justify-between gap-4">
+                          <span className="ed-label tabular-nums text-[#A86438]">
+                            {item.plate}
+                          </span>
+                          {item.locationHint && (
+                            <span className="ed-label text-[rgba(31,25,24,0.52)]">
+                              {item.locationHint}
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="mt-2 font-sans-editorial text-[13px] leading-relaxed text-[rgba(31,25,24,0.72)] transition-colors group-hover:text-[#1F1918]">
+                          {item.caption}
+                        </p>
+                      </button>
+                    </article>
+                  );
+                })}
+            </div>
+          ))}
         </div>
       </div>
 

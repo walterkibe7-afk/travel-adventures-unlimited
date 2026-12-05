@@ -31,27 +31,27 @@ export function ContactPage() {
   return (
     <div>
       {/* Section 1: Introduction */}
-      <section className="mx-auto max-w-[1440px] px-6 pb-16 pt-14 lg:px-12 lg:pb-24 lg:pt-20">
+      <section className="mx-auto max-w-[1440px] px-6 pb-14 pt-12 md:px-10 md:pb-20 md:pt-16 lg:px-12 lg:pb-24 lg:pt-20">
         <FadeInBlock>
           <p className="ed-label text-[#A86438]">Get In Touch</p>
         </FadeInBlock>
         <EditorialHeading
           lines={["Let's Begin", 'Your Journey']}
           immediate
-          className="mt-5 text-[clamp(3rem,7.6vw,6.4rem)] leading-[0.94] tracking-[-0.02em] text-[#1F1918]"
+          className="mt-5 text-[clamp(2.6rem,7.6vw,6.4rem)] leading-[0.94] tracking-[-0.02em] text-[#1F1918]"
         />
         <FadeInBlock delayMs={200} className="mt-7 max-w-xl">
-          <p className="ed-body text-base lg:text-lg">
+          <p className="ed-body text-[15px] md:text-base lg:text-lg">
             Speak directly with our Kenya travel desk by phone, WhatsApp, or note below.
           </p>
         </FadeInBlock>
       </section>
 
       {/* Section 2 & 3: Contact Info + Form */}
-      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/55 py-20 lg:py-28">
-        <div className="mx-auto grid max-w-[1440px] gap-16 px-6 lg:grid-cols-12 lg:px-12">
+      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/55 py-16 md:py-24 lg:py-28">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-6 md:grid-cols-12 md:gap-10 md:px-10 lg:gap-16 lg:px-12">
           {/* Contact Details */}
-          <div className="lg:col-span-5">
+          <div className="md:col-span-5">
             <FadeInBlock>
               <p className="ed-label text-[#A86438]">Direct Channels</p>
               <h2 className="mt-3 font-editorial text-3xl text-[#1F1918]">
@@ -79,7 +79,7 @@ export function ContactPage() {
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex min-h-[40px] items-center gap-3 text-base font-medium text-[#43282A] underline decoration-[rgba(67,40,42,0.3)] underline-offset-4 transition-colors hover:text-[#A86438]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#A86438]" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#A86438]" />
                   <span>Message on WhatsApp ({AGENCY_CONTACT.phoneDisplay})</span>
                 </a>
               </div>
@@ -112,8 +112,8 @@ export function ContactPage() {
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7">
-            <FadeInBlock delayMs={100} className="border border-[rgba(31,25,24,0.16)] bg-[#ECE3D1] p-8 sm:p-12">
+          <div className="md:col-span-7">
+            <FadeInBlock delayMs={100} className="border border-[rgba(31,25,24,0.16)] bg-[#ECE3D1] p-6 sm:p-8 lg:p-12">
               <p className="ed-label text-[#A86438]">Write To Us</p>
               <h2 className="mt-3 font-editorial text-3xl text-[#1F1918]">Send A Note</h2>
 

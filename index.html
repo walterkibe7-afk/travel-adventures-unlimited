@@ -305,7 +305,10 @@
       /* Mobile Breakpoint (<= 720px) */
       @media (max-width: 720px) {
         :root {
-          --fs: min(34vw, 16.5vh);
+          --fs: clamp(34px, min(11.6vw, 9.5vh), 58px);
+        }
+        .opening-logo {
+          height: 40px;
         }
         .hero-stage {
           display: block;
@@ -319,7 +322,7 @@
           transform: translateY(-50%);
           flex-direction: column;
           align-items: center;
-          gap: 0.03em;
+          gap: 0.08em;
         }
         .hero-pill {
           width: calc(100vw - 40px);
@@ -343,7 +346,8 @@
         position: relative;
         width: 100%;
         height: 100vh;
-        min-height: 540px;
+        height: 100dvh;
+        min-height: 420px;
         overflow: hidden;
         background: #0a0908;
         color: #fff;
@@ -565,10 +569,10 @@
         opacity: 0;
       }
       .portal-ready .experience .header {
-        animation: reveal-down .75s cubic-bezier(.22, 1, .36, 1) .08s both;
+        animation: reveal-down .48s cubic-bezier(.22, 1, .36, 1) .02s both;
       }
       .content-revealing h1 {
-        animation: title-rise .95s cubic-bezier(.16, 1, .3, 1) both;
+        animation: title-rise .72s cubic-bezier(.16, 1, .3, 1) both;
       }
 
       @keyframes reveal-down {
@@ -582,13 +586,18 @@
       }
 
       @media (max-width: 900px) {
-        .planet-content h1 { font-size: clamp(46px, 9.8vw, 104px); }
+        .planet-content h1 { font-size: clamp(44px, 9.5vw, 96px); }
       }
       @media (max-width: 640px) {
-        .experience { min-height: 600px; }
-        .planet-content { left: 18px; right: 18px; bottom: 22px; display: block; }
+        .portal-logo { height: 42px; }
+        .planet-content {
+          left: 18px;
+          right: 18px;
+          bottom: max(20px, env(safe-area-inset-bottom, 0px), 3vh);
+          display: block;
+        }
         .planet-content h1 {
-          font-size: clamp(36px, 11.2vw, 72px);
+          font-size: clamp(32px, min(11vw, 10.5vh), 68px);
           margin-bottom: 0;
         }
       }
@@ -654,8 +663,8 @@
     <main class="experience" data-planet="nairobi">
       <div class="backgrounds" aria-hidden="true">
         <video id="start-background" class="background is-visible" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
-        <video id="naivasha-background" class="background" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
-        <video id="mara-background" class="background" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
+        <video id="naivasha-background" class="background" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="none"></video>
+        <video id="mara-background" class="background" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="none"></video>
       </div>
       <div class="shade" aria-hidden="true"></div>
 
@@ -893,14 +902,25 @@
           const isMobile = window.innerWidth <= 720;
           wordLeft.style.transform = '';
           wordRight.style.transform = '';
-          if (!isMobile) return;
-          const maxW = Math.max(120, window.innerWidth - 40);
-          [wordLeft, wordRight].forEach((word) => {
-            if (word.scrollWidth > maxW) {
-              const sx = (maxW / word.scrollWidth).toFixed(4);
-              word.style.transform = `scaleX(${sx})`;
-            }
-          });
+          heroLockup.style.removeProperty('--fs');
+          if (isMobile) {
+            const maxW = Math.max(120, window.innerWidth - 40);
+            [wordLeft, wordRight].forEach((word) => {
+              if (word.scrollWidth > maxW) {
+                const sx = (maxW / word.scrollWidth).toFixed(4);
+                word.style.transform = `scaleX(${sx})`;
+              }
+            });
+            return;
+          }
+          // Ensure horizontal tablet lockup (words + expanded 3.62*fs pill) fits comfortably within viewport width
+          const fs = getFontSizePx();
+          const estimatedFinalW = wordLeft.scrollWidth + wordRight.scrollWidth + (3.62 * fs) + (0.2 * fs);
+          const availW = Math.max(280, window.innerWidth - 48);
+          if (estimatedFinalW > availW) {
+            const fittedFs = Math.max(24, Math.floor(fs * (availW / estimatedFinalW)));
+            heroLockup.style.setProperty('--fs', fittedFs + 'px');
+          }
         }
 
         function cancelOpeningAnimations() {
@@ -922,7 +942,7 @@
           // Reset inline video dimensions cleanly per layout
           if (isMobile) {
             const pillW = Math.max(120, window.innerWidth - 40);
-            const finalH = pillW / 1.85;
+            const finalH = Math.min(pillW / 1.85, Math.max(116, window.innerHeight * 0.34));
             heroPillVideo.style.width = pillW + 'px';
             heroPillVideo.style.height = finalH + 'px';
             heroPillVideo.style.top = '0px';
@@ -1094,8 +1114,8 @@
           isExpandingFullscreen = true;
 
           const isMobile = window.innerWidth <= 720;
-          const wipeTiming = { duration: 380, fill: 'both', easing: 'cubic-bezier(.65, 0, .35, 1)' };
-          const expandTiming = { duration: 820, fill: 'both', easing: 'cubic-bezier(.4, 0, .2, 1)' };
+          const wipeTiming = { duration: 240, fill: 'both', easing: 'cubic-bezier(.65, 0, .35, 1)' };
+          const expandTiming = { duration: 500, fill: 'both', easing: 'cubic-bezier(.4, 0, .2, 1)' };
 
           // Step 1: Wipe only the opening wordmark text while keeping flex positions locked (no jump/glitch)
           const leftWipe = isMobile
@@ -1185,7 +1205,7 @@
             if (!isReplaying && !portalActivated) {
               enterDestinationPortal('nairobi');
             }
-          }, 700);
+          }, 150);
         }
 
         async function replayOpening() {
@@ -1214,16 +1234,15 @@
         // Handle resize cleanly without partial/distorted animation states
         let resizeRaf = 0;
         function handleOpeningResize() {
+          if (portalActivated || isExpandingFullscreen) return;
           if (resizeRaf) cancelAnimationFrame(resizeRaf);
           resizeRaf = requestAnimationFrame(() => {
             if (recReverseTimer) {
               clearTimeout(recReverseTimer);
               recReverseTimer = null;
             }
-            if (!portalActivated) {
-              cancelHeroRevealTimer();
-              clearExpansion();
-            }
+            cancelHeroRevealTimer();
+            clearExpansion();
             const wasRunning = openingAnims.some((a) => a.playState === 'running');
             const targetTime = (hasRevealed || wasRunning || reduceMotionQuery.matches) ? DURATION : 0;
             isReplaying = false;
@@ -1254,10 +1273,11 @@
         });
 
         async function bootOpening() {
-          const fontsTimeout = new Promise((r) => setTimeout(r, 1500));
+          const fontsTimeout = new Promise((r) => setTimeout(r, 380));
+          const logoTimeout = new Promise((r) => setTimeout(r, 450));
           await Promise.all([
             Promise.race([document.fonts.ready, fontsTimeout]),
-            logoReadyPromise
+            Promise.race([logoReadyPromise, logoTimeout])
           ]);
           buildOpeningTimeline();
 
@@ -1409,11 +1429,11 @@
           if (reduceMotionQuery.matches) {
             experience.classList.add('content-revealing');
           } else {
-            // Reveal ADVENTURES UNLIMITED from the bottom edge as the very last hero element
+            // Reveal ADVENTURES UNLIMITED from the bottom edge as the final hero element right as portal settles
             revealTitleTimer = setTimeout(() => {
               revealTitleTimer = null;
               revealPlanetContent();
-            }, 920);
+            }, 90);
           }
         }
 

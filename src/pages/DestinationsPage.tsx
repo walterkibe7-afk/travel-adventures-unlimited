@@ -19,19 +19,19 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
   return (
     <div>
       {/* SECTION 1: Editorial Introduction */}
-      <section id="explore-the-wild" className="mx-auto max-w-[1440px] px-6 pb-20 pt-16 lg:px-12 lg:pb-28 lg:pt-24">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="min-w-0 lg:col-span-6">
+      <section id="explore-the-wild" className="mx-auto max-w-[1440px] px-6 pb-16 pt-14 md:px-10 md:pb-24 md:pt-20 lg:px-12 lg:pb-28 lg:pt-24">
+        <div className="grid items-center gap-10 md:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 md:col-span-6">
             <FadeInBlock>
               <p className="ed-label text-[#A86438]">Our Destinations</p>
             </FadeInBlock>
             <EditorialHeading
               lines={['Explore', 'The Wild']}
               immediate
-              className="mt-4 max-w-full text-[clamp(2.5rem,4.8vw,5.1rem)] leading-[1.02] tracking-[-0.02em] text-[#1F1918]"
+              className="mt-4 max-w-full text-[clamp(2.4rem,4.8vw,5.1rem)] leading-[1.02] tracking-[-0.02em] text-[#1F1918]"
             />
             <FadeInBlock delayMs={240} className="mt-6 max-w-lg">
-              <p className="ed-body text-base lg:text-[17px]">
+              <p className="ed-body text-[15px] md:text-base lg:text-[17px]">
                 From the snow-capped silhouette rising behind Amboseli’s elephant herds to the vast
                 savannah plateaus of the Maasai Mara and the still dawn waters of Lake Naivasha, each
                 Kenyan landscape moves to its own quiet rhythm.
@@ -39,7 +39,7 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
             </FadeInBlock>
           </div>
 
-          <div className="min-w-0 lg:col-span-6">
+          <div className="min-w-0 md:col-span-6">
             <RevealImage
               src={PHOTOS.maraSavannahSafari}
               alt="Open Kenyan savannah at golden hour with acacia silhouettes and safari Land Cruiser"
@@ -53,21 +53,21 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
         </div>
 
         {/* Hairline Section Index */}
-        <div className="mt-16 grid grid-cols-1 gap-4 border-t border-[rgba(31,25,24,0.16)] pt-6 sm:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-3 border-t border-[rgba(31,25,24,0.16)] pt-6 md:mt-16 md:grid-cols-3 md:gap-5 lg:gap-8">
           {DESTINATIONS.map((dest) => (
             <button
               key={dest.slug}
               type="button"
               onClick={() => onNavigate(`/destinations/${dest.slug}`)}
-              className="group flex items-baseline justify-between border-b border-transparent py-2 text-left transition-colors hover:border-[#A86438]"
+              className="group flex min-w-0 items-baseline justify-between gap-2.5 border-b border-[rgba(31,25,24,0.12)] py-2.5 text-left transition-colors hover:border-[#A86438] md:border-transparent"
             >
-              <span className="flex items-baseline gap-3">
-                <span className="ed-label tabular-nums text-[#A86438]">{dest.number}</span>
-                <span className="font-editorial text-xl text-[#1F1918] group-hover:text-[#43282A]">
+              <span className="flex min-w-0 items-baseline gap-2.5 lg:gap-3">
+                <span className="ed-label shrink-0 tabular-nums text-[#A86438]">{dest.number}</span>
+                <span className="whitespace-nowrap font-editorial text-[17px] text-[#1F1918] group-hover:text-[#43282A] lg:text-xl">
                   {dest.shortName}
                 </span>
               </span>
-              <span className="ed-label text-[rgba(31,25,24,0.55)] group-hover:text-[#A86438]">
+              <span className="ed-label shrink-0 text-[rgba(31,25,24,0.55)] group-hover:text-[#A86438]">
                 View
               </span>
             </button>
@@ -77,21 +77,21 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
 
       {/* SECTION 2: Destination Showcase — Alternating Editorial Compositions */}
       {/* 01 · Amboseli National Park */}
-      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/55 py-20 lg:py-32">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
+      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/55 py-16 md:py-24 lg:py-32">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
+          <div className="grid items-center gap-10 md:grid-cols-12 lg:gap-16">
+            <div className="md:col-span-6 lg:col-span-7">
               <RevealImage
                 src={amboseli.heroImage}
                 alt={amboseli.heroAlt}
                 variant="left"
-                parallaxPx={26}
+                parallaxPx={20}
                 className="aspect-[16/10] w-full"
                 caption={amboseli.heroCaption}
               />
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="md:col-span-6 lg:col-span-5">
               <FadeInBlock>
                 <div className="flex items-center gap-3">
                   <span className="ed-label tabular-nums text-[#A86438]">{amboseli.number}</span>
@@ -103,11 +103,11 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
               <EditorialHeading
                 as="h2"
                 lines={['Amboseli', 'National Park']}
-                className="mt-5 text-[clamp(2.2rem,4.5vw,3.9rem)] leading-[0.98] text-[#1F1918]"
+                className="mt-5 text-[clamp(2.1rem,4.3vw,3.9rem)] leading-[0.98] text-[#1F1918]"
               />
 
               <FadeInBlock delayMs={150} className="mt-6">
-                <p className="ed-body text-base">{amboseli.summary}</p>
+                <p className="ed-body text-[15px] md:text-base">{amboseli.summary}</p>
                 <div className="mt-8 flex items-center gap-6">
                   <button
                     type="button"
@@ -125,10 +125,10 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
       </section>
 
       {/* 02 · Maasai Mara National Reserve — Right-aligned tall composition */}
-      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#ECE3D1] py-20 lg:py-32">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="order-2 lg:order-1 lg:col-span-5">
+      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#ECE3D1] py-16 md:py-24 lg:py-32">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
+          <div className="grid items-center gap-10 md:grid-cols-12 lg:gap-16">
+            <div className="order-2 md:order-1 md:col-span-6 lg:col-span-5">
               <FadeInBlock>
                 <div className="flex items-center gap-3">
                   <span className="ed-label tabular-nums text-[#A86438]">{mara.number}</span>
@@ -140,11 +140,11 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
               <EditorialHeading
                 as="h2"
                 lines={['Maasai Mara', 'National Reserve']}
-                className="mt-5 text-[clamp(2.2rem,4.5vw,3.9rem)] leading-[0.98] text-[#1F1918]"
+                className="mt-5 text-[clamp(2.1rem,4.3vw,3.9rem)] leading-[0.98] text-[#1F1918]"
               />
 
               <FadeInBlock delayMs={150} className="mt-6">
-                <p className="ed-body text-base">{mara.summary}</p>
+                <p className="ed-body text-[15px] md:text-base">{mara.summary}</p>
                 <div className="mt-8 flex flex-wrap items-center gap-6">
                   <button
                     type="button"
@@ -163,24 +163,24 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
               </FadeInBlock>
             </div>
 
-            <div className="order-1 lg:order-2 lg:col-span-7">
-              <div className="grid items-end gap-6 sm:grid-cols-12">
-                <div className="sm:col-span-8">
+            <div className="order-1 md:order-2 md:col-span-6 lg:col-span-7">
+              <div className="grid items-end gap-5 lg:grid-cols-12">
+                <div className="lg:col-span-8">
                   <RevealImage
                     src={mara.heroImage}
                     alt={mara.heroAlt}
                     variant="vertical"
-                    parallaxPx={24}
+                    parallaxPx={20}
                     className="aspect-[4/3] w-full"
                     caption={mara.heroCaption}
                   />
                 </div>
-                <div className="hidden sm:col-span-4 sm:block">
+                <div className="hidden lg:col-span-4 lg:block">
                   <RevealImage
                     src={PHOTOS.acaciaGiraffePortrait}
                     alt="Giraffe beneath umbrella acacia on open plain"
                     variant="vertical"
-                    parallaxPx={-18}
+                    parallaxPx={-16}
                     className="aspect-[3/4] w-full"
                   />
                 </div>
@@ -191,15 +191,15 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
       </section>
 
       {/* 03 · Lake Naivasha — Rounded pill showcase */}
-      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/75 py-20 lg:py-32">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
+      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/75 py-16 md:py-24 lg:py-32">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
+          <div className="grid items-center gap-10 md:grid-cols-12 lg:gap-16">
+            <div className="md:col-span-6">
               <RevealImage
                 src={naivasha.heroImage}
                 alt={naivasha.heroAlt}
                 variant="pill"
-                parallaxPx={18}
+                parallaxPx={16}
                 className="mx-auto aspect-[4/3] w-full max-w-[560px]"
               />
               <p className="mt-4 text-center font-sans-editorial text-xs italic text-[rgba(31,25,24,0.62)]">
@@ -207,7 +207,7 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
               </p>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="md:col-span-6">
               <FadeInBlock>
                 <div className="flex items-center gap-3">
                   <span className="ed-label tabular-nums text-[#A86438]">{naivasha.number}</span>
@@ -219,11 +219,11 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
               <EditorialHeading
                 as="h2"
                 lines={['Lake Naivasha']}
-                className="mt-5 text-[clamp(2.2rem,4.5vw,3.9rem)] leading-[0.98] text-[#1F1918]"
+                className="mt-5 text-[clamp(2.1rem,4.3vw,3.9rem)] leading-[0.98] text-[#1F1918]"
               />
 
               <FadeInBlock delayMs={150} className="mt-6 max-w-lg">
-                <p className="ed-body text-base">{naivasha.summary}</p>
+                <p className="ed-body text-[15px] md:text-base">{naivasha.summary}</p>
                 <div className="mt-8">
                   <button
                     type="button"
@@ -245,18 +245,18 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
 
       {/* SECTION 3: Closing Enquiry Section */}
       <section className="relative overflow-hidden bg-[#43282A] text-[#ECE3D1]">
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-6 py-20 lg:grid-cols-12 lg:px-12 lg:py-28">
-          <div className="lg:col-span-6">
+        <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-16 md:grid-cols-12 md:px-10 md:py-24 lg:gap-12 lg:px-12 lg:py-28">
+          <div className="md:col-span-6">
             <FadeInBlock>
               <p className="ed-label text-[#C9A97E]">Tailored Itineraries</p>
             </FadeInBlock>
             <EditorialHeading
               as="h2"
               lines={['Design Your', 'Kenyan Route']}
-              className="mt-5 text-[clamp(2.3rem,4.8vw,4.2rem)] leading-[0.96] text-[#ECE3D1]"
+              className="mt-5 text-[clamp(2.1rem,4.6vw,4.2rem)] leading-[0.96] text-[#ECE3D1]"
             />
             <FadeInBlock delayMs={180} className="mt-6 max-w-md">
-              <p className="text-base leading-relaxed text-[#ECE3D1]/78">
+              <p className="text-[15px] leading-relaxed text-[#ECE3D1]/78 md:text-base">
                 Combine Amboseli, the Maasai Mara, and Lake Naivasha at your own pace. Share your
                 preferred season and group size for a custom quotation.
               </p>
@@ -280,7 +280,7 @@ export function DestinationsPage({ onNavigate }: DestinationsPageProps) {
             </FadeInBlock>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="md:col-span-6">
             <RevealImage
               src={PHOTOS.savannahSunset}
               alt="Twilight across the Kenyan savannah horizon"

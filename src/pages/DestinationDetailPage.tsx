@@ -25,8 +25,8 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
   return (
     <div>
       {/* Destination Editorial Header / Hero — bespoke layout per destination */}
-      <section className="mx-auto max-w-[1440px] px-6 pb-16 pt-12 lg:px-12 lg:pb-24 lg:pt-16">
-        <div className="mb-8 flex items-center justify-between border-b border-[rgba(31,25,24,0.16)] pb-4">
+      <section className="mx-auto max-w-[1440px] px-6 pb-14 pt-10 md:px-10 md:pb-20 md:pt-14 lg:px-12 lg:pb-24 lg:pt-16">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(31,25,24,0.16)] pb-4">
           <button
             type="button"
             onClick={() => onNavigate('/destinations')}
@@ -40,28 +40,28 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
 
         {isNaivasha ? (
           /* Lake Naivasha bespoke centered arched/pill-accent composition */
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          <div className="grid items-center gap-10 md:grid-cols-12 lg:gap-12">
+            <div className="md:col-span-6">
               <FadeInBlock>
                 <p className="ed-label text-[#A86438]">{dest.categoryLabel}</p>
               </FadeInBlock>
               <EditorialHeading
                 lines={['Lake', 'Naivasha']}
                 immediate
-                className="mt-4 text-[clamp(3rem,7vw,6.2rem)] leading-[0.94] text-[#1F1918]"
+                className="mt-4 text-[clamp(2.8rem,7vw,6.2rem)] leading-[0.94] text-[#1F1918]"
               />
               <FadeInBlock delayMs={200} className="mt-6 max-w-lg">
-                <p className="ed-body text-base lg:text-lg">{dest.summary}</p>
+                <p className="ed-body text-[15px] md:text-base lg:text-lg">{dest.summary}</p>
               </FadeInBlock>
             </div>
-            <div className="lg:col-span-6">
+            <div className="md:col-span-6">
               <RevealImage
                 src={dest.heroImage}
                 alt={dest.heroAlt}
                 variant="vertical"
                 immediate
-                parallaxPx={18}
-                className="aspect-[4/3] w-full rounded-t-[180px]"
+                parallaxPx={16}
+                className="aspect-[4/3] w-full rounded-t-[140px] md:rounded-t-[180px]"
                 caption={dest.heroCaption}
               />
             </div>
@@ -79,21 +79,21 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
                   : ['Amboseli', 'National Park']
               }
               immediate
-              className="mt-4 text-[clamp(2.8rem,7vw,6.4rem)] leading-[0.93] tracking-[-0.02em] text-[#1F1918]"
+              className="mt-4 text-[clamp(2.5rem,7vw,6.4rem)] leading-[0.93] tracking-[-0.02em] text-[#1F1918]"
             />
-            <div className="mt-10 grid items-end gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-9">
+            <div className="mt-8 grid items-end gap-8 md:mt-10 md:grid-cols-12">
+              <div className="md:col-span-8 lg:col-span-9">
                 <RevealImage
                   src={dest.heroImage}
                   alt={dest.heroAlt}
                   variant="vertical"
                   immediate
-                  parallaxPx={24}
+                  parallaxPx={20}
                   className="aspect-[16/9] w-full"
                   caption={dest.heroCaption}
                 />
               </div>
-              <FadeInBlock delayMs={240} className="lg:col-span-3">
+              <FadeInBlock delayMs={240} className="md:col-span-4 lg:col-span-3">
                 <p className="ed-body text-sm leading-relaxed">{dest.summary}</p>
               </FadeInBlock>
             </div>
@@ -102,19 +102,19 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
       </section>
 
       {/* Section 2: Landscape / Wilderness / Lake */}
-      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/65 py-20 lg:py-28">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 lg:grid-cols-12 lg:px-12">
-          <div className="lg:col-span-5">
+      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/65 py-16 md:py-24 lg:py-28">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 md:grid-cols-12 md:px-10 lg:gap-12 lg:px-12">
+          <div className="md:col-span-5">
             <RevealImage
               src={dest.landscapeImage}
               alt={dest.landscapeAlt}
               variant="vertical"
-              parallaxPx={20}
-              className="aspect-[3/4] w-full"
+              parallaxPx={18}
+              className="aspect-[4/5] w-full md:aspect-[3/4]"
             />
           </div>
 
-          <div className="lg:col-span-7 lg:pl-8">
+          <div className="md:col-span-7 md:pl-4 lg:pl-8">
             <FadeInBlock>
               <p className="ed-label text-[#A86438]">Setting &amp; Terrain</p>
             </FadeInBlock>
@@ -125,7 +125,7 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
             />
             <FadeInBlock delayMs={140} className="mt-6 max-w-2xl space-y-5">
               {dest.landscapeBody.map((para, idx) => (
-                <p key={idx} className="ed-body text-base">
+                <p key={idx} className="ed-body text-[15px] md:text-base">
                   {para}
                 </p>
               ))}
@@ -135,9 +135,9 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
       </section>
 
       {/* Section 3: Wildlife Focus */}
-      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#ECE3D1] py-20 lg:py-28">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 lg:grid-cols-12 lg:px-12">
-          <div className="order-2 lg:order-1 lg:col-span-6">
+      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#ECE3D1] py-16 md:py-24 lg:py-28">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 md:grid-cols-12 md:px-10 lg:gap-12 lg:px-12">
+          <div className="order-2 md:order-1 md:col-span-6">
             <FadeInBlock>
               <p className="ed-label text-[#A86438]">Ecosystem</p>
             </FadeInBlock>
@@ -148,19 +148,19 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
             />
             <FadeInBlock delayMs={140} className="mt-6 max-w-xl space-y-5">
               {dest.wildlifeBody.map((para, idx) => (
-                <p key={idx} className="ed-body text-base">
+                <p key={idx} className="ed-body text-[15px] md:text-base">
                   {para}
                 </p>
               ))}
             </FadeInBlock>
           </div>
 
-          <div className="order-1 lg:order-2 lg:col-span-6">
+          <div className="order-1 md:order-2 md:col-span-6">
             <RevealImage
               src={dest.wildlifeImage}
               alt={dest.wildlifeAlt}
               variant="right"
-              parallaxPx={18}
+              parallaxPx={16}
               className="aspect-[16/10] w-full"
             />
           </div>
@@ -169,19 +169,19 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
 
       {/* Optional Seasonal Section: Great Migration (Maasai Mara only) */}
       {dest.seasonalFeature && (
-        <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#43282A] py-20 text-[#ECE3D1] lg:py-28">
-          <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 lg:grid-cols-12 lg:px-12">
-            <div className="lg:col-span-6">
+        <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#43282A] py-16 text-[#ECE3D1] md:py-24 lg:py-28">
+          <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 md:grid-cols-12 md:px-10 lg:gap-12 lg:px-12">
+            <div className="md:col-span-6">
               <RevealImage
                 src={dest.seasonalFeature.image}
                 alt={dest.seasonalFeature.alt}
                 variant="vertical"
-                parallaxPx={22}
+                parallaxPx={20}
                 className="aspect-[4/3] w-full"
               />
             </div>
 
-            <div className="lg:col-span-6 lg:pl-8">
+            <div className="md:col-span-6 md:pl-4 lg:pl-8">
               <FadeInBlock>
                 <p className="ed-label text-[#C9A97E]">{dest.seasonalFeature.label}</p>
               </FadeInBlock>
@@ -192,7 +192,7 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
               />
               <FadeInBlock delayMs={160} className="mt-6 max-w-xl space-y-5">
                 {dest.seasonalFeature.body.map((para, idx) => (
-                  <p key={idx} className="text-base leading-relaxed text-[#ECE3D1]/80">
+                  <p key={idx} className="text-[15px] leading-relaxed text-[#ECE3D1]/80 md:text-base">
                     {para}
                   </p>
                 ))}
@@ -203,8 +203,8 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
       )}
 
       {/* Section 4: Experiences */}
-      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/55 py-20 lg:py-28">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/55 py-16 md:py-24 lg:py-28">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
           <div className="flex flex-col justify-between gap-6 border-b border-[rgba(31,25,24,0.16)] pb-8 md:flex-row md:items-end">
             <div>
               <p className="ed-label text-[#A86438]">In The Field</p>
@@ -234,7 +234,7 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
                 <h3 className="font-editorial text-2xl text-[#1F1918] md:col-span-4">
                   {exp.title}
                 </h3>
-                <p className="ed-body text-base md:col-span-6">{exp.detail}</p>
+                <p className="ed-body text-[15px] md:col-span-6 md:text-base">{exp.detail}</p>
               </FadeInBlock>
             ))}
           </div>
@@ -242,8 +242,8 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
       </section>
 
       {/* Section 5: Photography Gallery with Varied Editorial Proportions */}
-      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#ECE3D1] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#ECE3D1] py-16 md:py-24 lg:py-28">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-12">
           <FadeInBlock>
             <p className="ed-label text-[#A86438]">Field Plate Studies</p>
             <EditorialHeading
@@ -253,22 +253,18 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
             />
           </FadeInBlock>
 
-          <div className="mt-12 grid items-start gap-8 lg:grid-cols-12">
+          <div className="mt-12 grid items-start gap-8 md:grid-cols-12">
             {dest.gallery.map((item, i) => {
               const spanClass =
                 item.aspect === 'wide'
-                  ? 'lg:col-span-6'
-                  : item.aspect === 'portrait' || item.aspect === 'tall'
-                    ? 'lg:col-span-3'
-                    : 'lg:col-span-3';
+                  ? 'md:col-span-12 lg:col-span-6'
+                  : 'md:col-span-6 lg:col-span-3';
               const aspectClass =
                 item.aspect === 'wide'
                   ? 'aspect-[16/10]'
-                  : item.aspect === 'portrait'
+                  : item.aspect === 'portrait' || item.aspect === 'tall'
                     ? 'aspect-[3/4]'
-                    : item.aspect === 'tall'
-                      ? 'aspect-[3/4]'
-                      : 'aspect-square';
+                    : 'aspect-square';
 
               return (
                 <div key={item.id} className={`${spanClass} ${i === 2 ? 'lg:mt-14' : ''}`}>
@@ -296,9 +292,9 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
       </section>
 
       {/* Section 6: Enquiry CTA + Next Destination */}
-      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8] py-20 lg:py-28">
-        <div className="mx-auto grid max-w-[1440px] gap-12 px-6 lg:grid-cols-12 lg:px-12">
-          <div className="lg:col-span-7">
+      <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8] py-16 md:py-24 lg:py-28">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-6 md:grid-cols-12 md:px-10 lg:px-12">
+          <div className="md:col-span-7">
             <FadeInBlock>
               <p className="ed-label text-[#A86438]">Quotation &amp; Planning</p>
             </FadeInBlock>
@@ -308,7 +304,7 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
               className="mt-4 text-[clamp(2.1rem,4.2vw,3.6rem)] leading-[1.0] text-[#1F1918]"
             />
             <FadeInBlock delayMs={140} className="mt-5 max-w-lg">
-              <p className="ed-body text-base">{dest.enquiryCopy}</p>
+              <p className="ed-body text-[15px] md:text-base">{dest.enquiryCopy}</p>
               <button
                 type="button"
                 onClick={() => onNavigate(`/enquire?destination=${encodeURIComponent(dest.name)}`)}
@@ -320,7 +316,7 @@ export function DestinationDetailPage({ slug, onNavigate }: DestinationDetailPag
             </FadeInBlock>
           </div>
 
-          <div className="border-t border-[rgba(31,25,24,0.16)] pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+          <div className="border-t border-[rgba(31,25,24,0.16)] pt-8 md:col-span-5 md:border-l md:border-t-0 md:pl-8 md:pt-0 lg:pl-12">
             <p className="ed-label text-[rgba(31,25,24,0.58)]">Continue Reading</p>
             <div className="mt-6 space-y-6">
               {others.map((other) => (

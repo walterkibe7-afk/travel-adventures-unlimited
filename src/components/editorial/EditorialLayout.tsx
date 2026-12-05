@@ -60,7 +60,7 @@ export function EditorialLayout({
       {/* Editorial Top Bar — omitted on Explore the Wild / Destinations page */}
       {!hideHeader && (
         <header className="sticky top-0 z-40 border-b border-[rgba(31,25,24,0.16)] bg-[#ECE3D1]/92 backdrop-blur-md">
-          <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-8 px-6 py-4 lg:px-12">
+          <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-6 py-4 md:gap-8 md:px-10 lg:px-12">
             {/* Zone 1: Standalone Logo Mark */}
             <a
               href="#/"
@@ -68,13 +68,13 @@ export function EditorialLayout({
               aria-label="Return to Homepage"
               className="inline-flex shrink-0 items-center transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#43282A]"
             >
-              <BrandLogo tint="dark" className="h-10 w-auto" />
+              <BrandLogo tint="dark" className="h-9 w-auto md:h-10" />
             </a>
 
             {/* Zone 2: Single-line Text Nav Links */}
             <nav
               aria-label="Primary Editorial Navigation"
-              className="hidden items-center gap-8 md:flex"
+              className="hidden items-center gap-6 md:flex lg:gap-8"
             >
               {NAV_ITEMS.map((item) => {
                 const active = isRouteActive(item.route);
@@ -157,9 +157,9 @@ export function EditorialLayout({
       </main>
 
       {/* Editorial Publication Footer */}
-      <footer className="relative z-10 border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8] px-6 py-16 lg:px-12 lg:py-20">
-        <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+      <footer className="relative z-10 border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8] px-6 py-16 md:px-10 lg:px-12 lg:py-20">
+        <div className="mx-auto grid max-w-[1440px] gap-10 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-4">
             <a
               href="#/"
               onClick={(e) => handleLinkClick(e, '/')}
@@ -175,7 +175,7 @@ export function EditorialLayout({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
             <div>
               <p className="ed-label text-[#A86438]">Destinations</p>
               <ul className="mt-4 space-y-2.5 text-sm">

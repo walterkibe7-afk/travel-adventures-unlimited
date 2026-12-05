@@ -15,9 +15,9 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
   return (
     <div>
       {/* Introduction */}
-      <section className="mx-auto max-w-[1440px] px-6 pb-16 pt-14 lg:px-12 lg:pb-24 lg:pt-20">
-        <div className="grid items-end gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+      <section className="mx-auto max-w-[1440px] px-6 pb-14 pt-12 md:px-10 md:pb-20 md:pt-16 lg:px-12 lg:pb-24 lg:pt-20">
+        <div className="grid items-end gap-10 md:grid-cols-12 lg:gap-12">
+          <div className="md:col-span-7 lg:col-span-8">
             <FadeInBlock>
               <p className="ed-label text-[#A86438]">
                 Future Package Structure · Editable Placeholder Index
@@ -26,10 +26,10 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
             <EditorialHeading
               lines={['Tour Packages', 'Overview']}
               immediate
-              className="mt-5 text-[clamp(3rem,7vw,6rem)] leading-[0.94] tracking-[-0.02em] text-[#1F1918]"
+              className="mt-5 text-[clamp(2.6rem,7vw,6rem)] leading-[0.94] tracking-[-0.02em] text-[#1F1918]"
             />
           </div>
-          <FadeInBlock delayMs={200} className="lg:col-span-4">
+          <FadeInBlock delayMs={200} className="md:col-span-5 lg:col-span-4">
             <p className="ed-body text-sm leading-relaxed">
               The structured templates below reserve layout slots for upcoming itineraries. Confirmed
               prices, lodges, and day-by-day inclusions are intentionally left as editable
@@ -41,13 +41,13 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
 
       {/* Reusable Package Template Rows */}
       <section className="border-t border-[rgba(31,25,24,0.16)] bg-[#E6DCC8]/55 py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] space-y-16 px-6 lg:px-12">
+        <div className="mx-auto max-w-[1440px] space-y-16 px-6 md:px-10 lg:px-12">
           {PACKAGE_TEMPLATES.map((pkg, idx) => (
             <article
               key={pkg.slug}
-              className="grid items-center gap-10 border-b border-[rgba(31,25,24,0.16)] pb-16 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-14"
+              className="grid items-center gap-8 border-b border-[rgba(31,25,24,0.16)] pb-16 last:border-b-0 last:pb-0 md:grid-cols-12 md:gap-10 lg:gap-14"
             >
-              <div className={idx % 2 === 1 ? 'lg:order-2 lg:col-span-5' : 'lg:col-span-5'}>
+              <div className={idx % 2 === 1 ? 'md:order-2 md:col-span-5' : 'md:col-span-5'}>
                 <RevealImage
                   src={pkg.coverImage}
                   alt={pkg.coverAlt}
@@ -57,7 +57,7 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
                 />
               </div>
 
-              <div className={idx % 2 === 1 ? 'lg:order-1 lg:col-span-7' : 'lg:col-span-7'}>
+              <div className={idx % 2 === 1 ? 'md:order-1 md:col-span-7' : 'md:col-span-7'}>
                 <FadeInBlock>
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="ed-label tabular-nums text-[#A86438]">{pkg.index}</span>

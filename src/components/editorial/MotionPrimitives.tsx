@@ -18,38 +18,80 @@ export function usePrefersReducedMotion(): boolean {
 
 export function useInViewOnce(
   ref: React.RefObject<HTMLElement | null>,
-  threshold = 0.12
+  threshold = 0.05
 ): boolean {
   const reduced = usePrefersReducedMotion();
   const [visible, setVisible] = useState<boolean>(reduced);
 
   useEffect(() => {
-    if (reduced) {
-      setVisible(true);
+    if (reduced || visible) {
+      if (reduced) setVisible(true);
       return;
     }
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
+    if (!el) return;
+
+    const revealIfInOrPassedViewport = () => {
+      const target = ref.current;
+      if (!target) return false;
+      const rect = target.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (rect.height > 0 && rect.top <= vh + 180) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfInOrPassedViewport()) return;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 800) + 180) {
+              setVisible(true);
+              observer?.disconnect();
+              break;
+            }
+          }
+        },
+        { threshold: Math.min(threshold, 0.02), rootMargin: '200px 0px 200px 0px' }
+      );
+      observer.observe(el);
+    } else {
       setVisible(true);
-      return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-            break;
-          }
+    let rafId = 0;
+    const checkOnScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        if (revealIfInOrPassedViewport()) {
+          observer?.disconnect();
+          window.removeEventListener('scroll', checkOnScrollOrResize);
+          window.removeEventListener('resize', checkOnScrollOrResize);
         }
-      },
-      { threshold, rootMargin: '0px 0px -40px 0px' }
-    );
+      });
+    };
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref, threshold, reduced]);
+    window.addEventListener('scroll', checkOnScrollOrResize, { passive: true });
+    window.addEventListener('resize', checkOnScrollOrResize, { passive: true });
+
+    const safetyTimer = window.setTimeout(() => {
+      revealIfInOrPassedViewport();
+    }, 650);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('scroll', checkOnScrollOrResize);
+      window.removeEventListener('resize', checkOnScrollOrResize);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.clearTimeout(safetyTimer);
+    };
+  }, [ref, threshold, reduced, visible]);
 
   return visible;
 }
@@ -113,7 +155,7 @@ export function EditorialHeading({
   immediate = false,
 }: EditorialHeadingProps) {
   const ref = useRef<HTMLHeadingElement | null>(null);
-  const inView = useInViewOnce(ref, 0.14);
+  const inView = useInViewOnce(ref, 0.05);
   const visible = immediate || inView;
 
   let runningIndex = 0;
@@ -200,7 +242,7 @@ export function RevealImage({
   immediate = false,
 }: RevealImageProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
-  const inView = useInViewOnce(wrapRef, 0.1);
+  const inView = useInViewOnce(wrapRef, 0.04);
   const visible = immediate || inView;
   const shiftY = useScrollParallax(wrapRef, parallaxPx);
   const [failed, setFailed] = useState(false);
@@ -224,6 +266,8 @@ export function RevealImage({
           <img
             src={src}
             alt={alt}
+            loading={immediate ? 'eager' : 'lazy'}
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
             className={`ed-clip-img block h-full w-full object-cover ${imgClassName}`}
@@ -258,7 +302,7 @@ interface CircularRevealImageProps {
 
 export function CircularRevealImage({ src, alt, className = 'w-16 h-16' }: CircularRevealImageProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const visible = useInViewOnce(ref, 0.2);
+  const visible = useInViewOnce(ref, 0.05);
   const [failed, setFailed] = useState(false);
 
   return (
@@ -270,6 +314,8 @@ export function CircularRevealImage({ src, alt, className = 'w-16 h-16' }: Circu
         <img
           src={src}
           alt={alt}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className="ed-circle-img"
