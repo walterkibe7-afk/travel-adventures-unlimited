@@ -673,7 +673,7 @@
     <!-- PRESERVED KENYA DESTINATION PORTAL EXPERIENCE -->
     <main class="experience" data-planet="nairobi">
       <div class="backgrounds" aria-hidden="true">
-        <video id="start-background" class="background is-visible" muted playsinline preload="none" poster="/assets/videos/hero-poster.jpg">
+        <video id="start-background" class="background is-visible" muted playsinline preload="auto" poster="/assets/videos/hero-poster.jpg">
           <source src="/assets/videos/hero-480p.mp4" type="video/mp4" media="(max-width: 720px)" />
           <source src="/assets/videos/hero-720p.mp4" type="video/mp4" />
         </video>
@@ -1239,6 +1239,11 @@
           isReplaying = true;
           await reverseTimeline();
           heroPillVideo.currentTime = 0;
+          const startBackground = document.getElementById('start-background');
+          if (startBackground) {
+            startBackground.currentTime = heroPillVideo.currentTime;
+            startBackground.play().catch(() => {});
+          }
           heroPillVideo.play().catch(() => {});
           await playForwardTimeline();
           isReplaying = false;
@@ -1319,6 +1324,10 @@
             return;
           }
 
+          const startBackground = document.getElementById('start-background');
+          if (startBackground) {
+            startBackground.play().catch(() => {});
+          }
           heroPillVideo.play().catch(() => {});
           await playForwardTimeline();
           scheduleHeroTransition();
